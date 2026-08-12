@@ -1,4 +1,6 @@
+## Additions
+- Added a Class Tweaker file to allow for easier calling of specific methods
+  - Instead of having to cast to an accessor, you should be able to directly call methods injected by Circuit Core on the target object.
+- Added Javadocs to many methods and classes explaining what they do (duh)
 ## Fixes
-- Fixed 1.21.10+ not loading in player-exclusive items upon entering a world, regardless of permissions.
-- Fixed advanced tooltip text
-- Fixed items not being hoverable/droppable if not whitelisted
+- Fixed DevAuth being required in depending mods(??!!!)

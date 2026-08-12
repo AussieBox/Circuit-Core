@@ -28,6 +28,8 @@ loom {
             runDir "run"
         }
     }
+
+    accessWidenerPath = rootProject.layout.projectDirectory.file("src/main/resources/circuit_core.classtweaker")
 }
 
 repositories {
@@ -73,7 +75,9 @@ dependencies {
     }
     include "com.zigythebird.playeranim:PlayerAnimationLibFabric:${property('pal_version')}"
 
-    modRuntimeOnly "me.djtheredstoner:DevAuth-${property('devauth_module')}:${property('devauth_version')}"
+    modRuntimeOnly ("me.djtheredstoner:DevAuth-${property('devauth_module')}:${property('devauth_version')}") {
+        transitive = false
+    }
 }
 
 processResources {

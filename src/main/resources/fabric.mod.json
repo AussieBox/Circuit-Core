@@ -9,6 +9,7 @@
   "license": "All-Rights-Reserved",
   "icon": "assets/circuit_core/icon.png",
   "environment": "*",
+  "accessWidener": "circuit_core.classtweaker",
   "entrypoints": {
     "client": [
       "org.aussiebox.circuit_core.client.CircuitCoreClient"

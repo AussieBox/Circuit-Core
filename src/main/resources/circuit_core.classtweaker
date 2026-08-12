@@ -1,0 +1,3 @@
+classTweaker v1 named
+
+transitive-inject-interface net/minecraft/entity/player/PlayerEntity org/aussiebox/circuit_core/util/ExclusiveItemHolder
