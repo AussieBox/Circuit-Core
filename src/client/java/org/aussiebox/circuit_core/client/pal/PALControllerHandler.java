@@ -45,6 +45,11 @@ public class PALControllerHandler<D extends HandlerData> {
         PlayerAnimationController palController = (PlayerAnimationController) PlayerAnimationAccess.getPlayerAnimationLayer(player, controllerId);
         if (controller == null || palController == null) return;
 
+        if (palController.hasAnimationFinished()) {
+            this.resetAnimation();
+            return;
+        }
+
         switch (data) {
             case DefaultHandlerData handlerData -> {
                 PALAnimation<AnimationData> animation = handlerData.getAnimation();
@@ -122,6 +127,24 @@ public class PALControllerHandler<D extends HandlerData> {
                         handlerData.activeHand.set(Hand.NONE);
                     }
                 }
+            }
+            case null, default -> {}
+        }
+    }
+
+    public void resetAnimation() {
+        PALController<? extends AnimationData> controller = ControllerRegistry.getController(controllerId);
+        PlayerAnimationController palController = (PlayerAnimationController) PlayerAnimationAccess.getPlayerAnimationLayer(player, controllerId);
+        if (controller == null || palController == null) return;
+
+        palController.forceAnimationReset();
+        palController.stop();
+        data.setAnimation(null);
+        switch (data) {
+            case DefaultHandlerData data -> {}
+            case StackHandlerData data -> {
+                data.stack.set(null);
+                data.activeHand.set(Hand.NONE);
             }
             case null, default -> {}
         }

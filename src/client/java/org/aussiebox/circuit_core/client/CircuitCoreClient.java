@@ -22,6 +22,7 @@ import net.minecraft.registry.RegistryKey;
 import net.minecraft.resource.ResourceType;
 import net.minecraft.util.Identifier;
 import org.aussiebox.circuit_core.CircuitCore;
+import org.aussiebox.circuit_core.client.fpanim.collector.FirstPersonAnimationCollector;
 import org.aussiebox.circuit_core.client.pal.PALClientHelper;
 import org.aussiebox.circuit_core.client.pal.PALControllerHandler;
 import org.aussiebox.circuit_core.client.pal.PendingControllerHandler;
@@ -44,12 +45,14 @@ import java.util.UUID;
 
 //? >=1.21.10
 //import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
+import team.unnamed.mocha.MochaEngine;
 
 public class CircuitCoreClient implements ClientModInitializer {
     /// Registry containing the {@link Identifier Identifier} of every registered {@link PALController PALController}.<br>
     /// Each {@link PALController PALController} also has a collection of {@link PALControllerHandler PALControllerHandlers} mapped to the {@link UUID UUID} of their parent {@link AbstractClientPlayerEntity AbstractClientPlayerEntities}.<br>
     /// This registry is only created when the {@link MinecraftClient MinecraftClient} starts, in order to give other mods time to register their controllers.
     public static final Object2ObjectOpenHashMap<Identifier, Object2ObjectOpenHashMap<UUID, PALControllerHandler<? extends HandlerData>>> handlerRegistry = new Object2ObjectOpenHashMap<>();
+    public static final MochaEngine<?> mocha = MochaEngine.create();
 
     public static List<RegistryKey<Item>> allowedItems = new ArrayList<>();
 
@@ -61,7 +64,8 @@ public class CircuitCoreClient implements ClientModInitializer {
         //? <=1.21.8
         ResourceManagerHelper.get(ResourceType.CLIENT_RESOURCES).registerReloadListener(SecretSillyDetector.INSTANCE);
         //? >=1.21.10
-        //ResourceLoader.get(ResourceType.CLIENT_RESOURCES).registerReloader(SecretSillyDetector.INSTANCE.getFabricId(), SecretSillyDetector.INSTANCE);
+        //ResourceLoader.get(ResourceType.CLIENT_RESOURCES).registerReloader(SecretSillyDetector.INSTANCE.fabric$getId(), SecretSillyDetector.INSTANCE);
+        ResourceLoader.get(ResourceType.CLIENT_RESOURCES).registerReloader(FirstPersonAnimationCollector.INSTANCE.fabric$getId(), FirstPersonAnimationCollector.INSTANCE);
 
 //        ConfigRegistry.registerConfig(new Config(CircuitCore.id("test-client")), Config.ConfigType.CLIENT);
 

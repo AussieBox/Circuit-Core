@@ -4,9 +4,13 @@
   "package": "org.aussiebox.circuit_core.client.mixin",
   "compatibilityLevel": "JAVA_21",
   "client": [
+    "AbstractClientPlayerEntityMixin",
     "ClientPlayNetworkHandlerMixin",
+    "GameRendererMixin",
     "HandledScreenMixin",
-    "MinecraftClientMixin"
+    "HeldItemRendererMixin",
+    "MinecraftClientMixin",
+    "PlayerEntityRendererMixin"
   ],
   "mixins": [
     "AnimationControllerAccessor",

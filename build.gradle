@@ -75,9 +75,7 @@ dependencies {
     }
     include "com.zigythebird.playeranim:PlayerAnimationLibFabric:${property('pal_version')}"
 
-    modRuntimeOnly ("me.djtheredstoner:DevAuth-${property('devauth_module')}:${property('devauth_version')}") {
-        transitive = false
-    }
+    modRuntimeOnly ("me.djtheredstoner:DevAuth-${property('devauth_module')}:${property('devauth_version')}") // Fix being transitive for some reason?
 }
 
 processResources {

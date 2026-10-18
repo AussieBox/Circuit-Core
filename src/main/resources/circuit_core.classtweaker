@@ -1,3 +1,5 @@
 classTweaker v1 named
 
 transitive-inject-interface net/minecraft/entity/player/PlayerEntity org/aussiebox/circuit_core/util/ExclusiveItemHolder
+transitive-inject-interface net/minecraft/client/network/AbstractClientPlayerEntity org/aussiebox/circuit_core/client/fpanim/FirstPersonAnimatable
+accessible class net/minecraft/client/render/item/HeldItemRenderer$HandRenderType
