@@ -9,6 +9,8 @@
     "GameRendererMixin",
     "HandledScreenMixin",
     "HeldItemRendererMixin",
+    "ItemRenderStateAccessor",
+    "LayerRenderStateAccessor",
     "MinecraftClientMixin",
     "PlayerEntityRendererMixin"
   ],

@@ -22,6 +22,7 @@ import net.minecraft.registry.RegistryKey;
 import net.minecraft.resource.ResourceType;
 import net.minecraft.util.Identifier;
 import org.aussiebox.circuit_core.CircuitCore;
+import org.aussiebox.circuit_core.client.fpanim.ItemModelExporter;
 import org.aussiebox.circuit_core.client.fpanim.collector.FirstPersonAnimationCollector;
 import org.aussiebox.circuit_core.client.pal.PALClientHelper;
 import org.aussiebox.circuit_core.client.pal.PALControllerHandler;
@@ -66,6 +67,8 @@ public class CircuitCoreClient implements ClientModInitializer {
         //? >=1.21.10
         //ResourceLoader.get(ResourceType.CLIENT_RESOURCES).registerReloader(SecretSillyDetector.INSTANCE.fabric$getId(), SecretSillyDetector.INSTANCE);
         ResourceLoader.get(ResourceType.CLIENT_RESOURCES).registerReloader(FirstPersonAnimationCollector.INSTANCE.fabric$getId(), FirstPersonAnimationCollector.INSTANCE);
+
+        ItemModelExporter.register();
 
 //        ConfigRegistry.registerConfig(new Config(CircuitCore.id("test-client")), Config.ConfigType.CLIENT);
 

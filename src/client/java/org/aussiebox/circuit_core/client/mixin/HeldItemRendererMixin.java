@@ -9,6 +9,7 @@ import net.minecraft.client.render.command.OrderedRenderCommandQueue;
 import net.minecraft.client.render.item.HeldItemRenderer;
 import net.minecraft.client.render.item.ItemRenderState;
 import net.minecraft.client.render.item.model.ItemModel;
+import net.minecraft.client.render.model.json.Transformation;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.component.DataComponentTypes;
 import net.minecraft.entity.LivingEntity;
@@ -19,12 +20,14 @@ import net.minecraft.util.Arm;
 import net.minecraft.util.Hand;
 import net.minecraft.util.math.Vec3d;
 import org.aussiebox.circuit_core.client.fpanim.FirstPersonAnimation;
+import org.aussiebox.circuit_core.client.fpanim.ItemModelExporter;
 import org.aussiebox.circuit_core.client.fpanim.collector.FirstPersonAnimationCollector;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -69,17 +72,27 @@ public abstract class HeldItemRendererMixin {
         stackRotInv.transform(offset);
         matrices.translate(offset.x, offset.y, offset.z);
 
-        // Blockbench adds keyframe rotations to the bone's Euler angles as (-x, -y, +z)
-        Quaternionf boneRot = new Quaternionf().rotationZYX(
-                (float) Math.toRadians(rotation.z),
-                (float) Math.toRadians(-rotation.y),
-                (float) Math.toRadians(-rotation.x));
-        matrices.multiply(new Quaternionf(stackRotInv).mul(boneRot).mul(stackRot));
-        matrices.scale((float) scale.x, (float) scale.y, (float) scale.z);
-
-        ci.cancel();
         ItemRenderState itemRenderState = new ItemRenderState();
         this.itemModelManager.clearAndUpdate(itemRenderState, stack, renderMode, entity.getEntityWorld(), entity, entity.getId() + renderMode.ordinal());
+        Transformation display = ItemModelExporter.getDisplay(itemRenderState);
+        Quaternionf displayRot = ItemModelExporter.getDisplayRotation(display, leftHanded);
+        Vector3f pivot = ItemModelExporter.getDisplayTranslation(display, leftHanded);
+        Quaternionf restRot = leftHanded ? new Quaternionf(displayRot.x, -displayRot.y, -displayRot.z, displayRot.w) : new Quaternionf(displayRot);
+        Vector3f rest = ItemModelExporter.toBlockbenchRotation(restRot);
+        // Blockbench adds keyframe rotations to the bone's Euler angles as (-x, -y, +z), around the item's centre.
+        Quaternionf deltaRot = new Quaternionf().rotationZYX(
+                (float) Math.toRadians(rest.z + rotation.z),
+                (float) Math.toRadians(rest.y - rotation.y),
+                (float) Math.toRadians(rest.x - rotation.x)).mul(restRot.conjugate());
+        if (leftHanded) deltaRot.set(deltaRot.x, -deltaRot.y, -deltaRot.z, deltaRot.w);
+
+        matrices.translate(pivot.x, pivot.y, pivot.z);
+        matrices.multiply(new Quaternionf(stackRotInv).mul(deltaRot).mul(stackRot));
+        matrices.multiply(displayRot);
+        matrices.scale(display.scale().x() * (float) scale.x, display.scale().y() * (float) scale.y, display.scale().z() * (float) scale.z);
+
+        ci.cancel();
+        for (ItemRenderState.LayerRenderState layer : ItemModelExporter.getLayers(itemRenderState)) layer.setTransform(Transformation.IDENTITY);
         itemRenderState.render(matrices, orderedRenderCommandQueue, light, OverlayTexture.DEFAULT_UV, 0);
 
         matrices.pop();

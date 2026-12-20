@@ -1,0 +1,14 @@
+package org.aussiebox.circuit_core.client.mixin;
+
+import net.minecraft.client.render.item.ItemRenderState;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.gen.Accessor;
+
+@Mixin(ItemRenderState.class)
+public interface ItemRenderStateAccessor {
+    @Accessor("layers")
+    ItemRenderState.LayerRenderState[] circuitCore$getLayers();
+
+    @Accessor("layerCount")
+    int circuitCore$getLayerCount();
+}
