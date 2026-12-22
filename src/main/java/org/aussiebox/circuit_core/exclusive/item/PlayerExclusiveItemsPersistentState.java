@@ -17,7 +17,7 @@ import net.minecraft.util.Uuids;
 import net.minecraft.world.PersistentState;
 import net.minecraft.world.PersistentStateManager;
 //? >= 1.21.8
-//import net.minecraft.world.PersistentStateType;
+import net.minecraft.world.PersistentStateType;
 import org.aussiebox.circuit_core.helper.PlayerExclusiveItemHelper;
 
 import java.util.*;
@@ -26,14 +26,14 @@ import java.util.stream.Collectors;
 public class PlayerExclusiveItemsPersistentState extends PersistentState {
     public static final Codec<Map<RegistryKey<Item>, List<UUID>>> ITEMS_LIST_CODEC = Codec.unboundedMap(RegistryKey.createCodec(RegistryKeys.ITEM), Codec.list(Uuids.CODEC));
     //? 1.21.1 {
-    public static final Type<PlayerExclusiveItemsPersistentState> TYPE = new Type<>(
+    /*public static final Type<PlayerExclusiveItemsPersistentState> TYPE = new Type<>(
             PlayerExclusiveItemsPersistentState::new,
             PlayerExclusiveItemsPersistentState::readNbt,
             null
     );
-    //? }
+    *///? }
     //? >=1.21.8 {
-    /*public static final Codec<PlayerExclusiveItemsPersistentState> CODEC = ITEMS_LIST_CODEC.xmap(
+    public static final Codec<PlayerExclusiveItemsPersistentState> CODEC = ITEMS_LIST_CODEC.xmap(
             PlayerExclusiveItemsPersistentState::new,
             state -> state.items
     );
@@ -44,7 +44,7 @@ public class PlayerExclusiveItemsPersistentState extends PersistentState {
             CODEC,
             null
     );
-    *///? }
+    //? }
 
     private final Object2ObjectOpenHashMap<RegistryKey<Item>, List<UUID>> items;
 
@@ -138,9 +138,9 @@ public class PlayerExclusiveItemsPersistentState extends PersistentState {
     public static PlayerExclusiveItemsPersistentState getServerState(ServerWorld world) {
         PersistentStateManager manager = world.getPersistentStateManager();
         //? 1.21.1
-        PlayerExclusiveItemsPersistentState state = manager.getOrCreate(TYPE, "player_exclusive_items");
+        //PlayerExclusiveItemsPersistentState state = manager.getOrCreate(TYPE, "player_exclusive_items");
         //? >=1.21.8
-        //PlayerExclusiveItemsPersistentState state = manager.getOrCreate(TYPE);
+        PlayerExclusiveItemsPersistentState state = manager.getOrCreate(TYPE);
 
         for (Map.Entry<RegistryKey<Item>, List<UUID>> entry : PlayerExclusiveItemHelper.getDefaultPlayers().entrySet()) {
             if (state.exists(entry.getKey())) continue;
@@ -158,7 +158,7 @@ public class PlayerExclusiveItemsPersistentState extends PersistentState {
     }
 
     //? 1.21.1 {
-    @Override
+    /*@Override
     public NbtCompound writeNbt(NbtCompound tag, RegistryWrapper.WrapperLookup registryLookup) {
         ITEMS_LIST_CODEC.encodeStart(NbtOps.INSTANCE, items).resultOrPartial().ifPresent(nbtElement -> tag.put("items", nbtElement));
         return tag;
@@ -167,5 +167,5 @@ public class PlayerExclusiveItemsPersistentState extends PersistentState {
     public static PlayerExclusiveItemsPersistentState readNbt(NbtCompound tag, RegistryWrapper.WrapperLookup registryLookup) {
         return new PlayerExclusiveItemsPersistentState(new Object2ObjectOpenHashMap<>(ITEMS_LIST_CODEC.parse(NbtOps.INSTANCE, tag.get("items")).resultOrPartial().orElse(new Object2ObjectOpenHashMap<>())));
     }
-    //? }
+    *///? }
 }

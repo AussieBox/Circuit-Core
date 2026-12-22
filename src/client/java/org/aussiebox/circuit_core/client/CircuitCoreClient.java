@@ -14,7 +14,7 @@ import net.minecraft.client.network.AbstractClientPlayerEntity;
 import net.minecraft.client.network.ClientPlayerEntity;
 import net.minecraft.client.world.ClientWorld;
 //? >=1.21.10
-//import net.minecraft.entity.PlayerLikeEntity;
+import net.minecraft.entity.PlayerLikeEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.Item;
 import net.minecraft.item.Items;
@@ -45,7 +45,7 @@ import java.util.Map;
 import java.util.UUID;
 
 //? >=1.21.10
-//import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
+import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
 import team.unnamed.mocha.MochaEngine;
 
 public class CircuitCoreClient implements ClientModInitializer {
@@ -58,14 +58,14 @@ public class CircuitCoreClient implements ClientModInitializer {
     public static List<RegistryKey<Item>> allowedItems = new ArrayList<>();
 
     //? >=1.21.10
-    //public static final Object2ObjectOpenHashMap<Integer, Object2ObjectOpenHashMap<Identifier, PendingControllerHandler<? extends HandlerData>>> pendingHandlers = new Object2ObjectOpenHashMap<>();
+    public static final Object2ObjectOpenHashMap<Integer, Object2ObjectOpenHashMap<Identifier, PendingControllerHandler<? extends HandlerData>>> pendingHandlers = new Object2ObjectOpenHashMap<>();
 
     @Override
     public void onInitializeClient() {
         //? <=1.21.8
-        ResourceManagerHelper.get(ResourceType.CLIENT_RESOURCES).registerReloadListener(SecretSillyDetector.INSTANCE);
+        //ResourceManagerHelper.get(ResourceType.CLIENT_RESOURCES).registerReloadListener(SecretSillyDetector.INSTANCE);
         //? >=1.21.10
-        //ResourceLoader.get(ResourceType.CLIENT_RESOURCES).registerReloader(SecretSillyDetector.INSTANCE.fabric$getId(), SecretSillyDetector.INSTANCE);
+        ResourceLoader.get(ResourceType.CLIENT_RESOURCES).registerReloader(SecretSillyDetector.INSTANCE.fabric$getId(), SecretSillyDetector.INSTANCE);
         ResourceLoader.get(ResourceType.CLIENT_RESOURCES).registerReloader(FirstPersonAnimationCollector.INSTANCE.fabric$getId(), FirstPersonAnimationCollector.INSTANCE);
 
         ItemModelExporter.register();
@@ -80,15 +80,15 @@ public class CircuitCoreClient implements ClientModInitializer {
 
                 PlayerAnimationFactory.ANIMATION_DATA_FACTORY.registerFactory(id, palController.priority, player -> {
                     //? <=1.21.8 {
-                    Object2ObjectOpenHashMap<UUID, PALControllerHandler<? extends HandlerData>> handlers = handlerRegistry.getOrDefault(id, new Object2ObjectOpenHashMap<>());
+                    /*Object2ObjectOpenHashMap<UUID, PALControllerHandler<? extends HandlerData>> handlers = handlerRegistry.getOrDefault(id, new Object2ObjectOpenHashMap<>());
                     handlers.put(player.getUuid(), new PALControllerHandler<>(id, player, palController.createHandlerData()));
                     handlerRegistry.put(id, handlers);
-                    //? }
+                    *///? }
                     //? >=1.21.10 {
-                    /*Object2ObjectOpenHashMap<Identifier, PendingControllerHandler<? extends HandlerData>> pending = pendingHandlers.getOrDefault(player.getId(), new Object2ObjectOpenHashMap<>());
+                    Object2ObjectOpenHashMap<Identifier, PendingControllerHandler<? extends HandlerData>> pending = pendingHandlers.getOrDefault(player.getId(), new Object2ObjectOpenHashMap<>());
                     pending.put(id, new PendingControllerHandler<>(id, palController.createHandlerData()));
                     pendingHandlers.put(player.getId(), pending);
-                    *///? }
+                    //? }
 
                     return new PlayerAnimationController(player, (animationController, animationData, animationSetter) -> PlayState.CONTINUE);
                 });

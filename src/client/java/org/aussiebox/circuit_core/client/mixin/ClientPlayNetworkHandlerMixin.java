@@ -23,7 +23,7 @@ import java.util.UUID;
 @Mixin(ClientPlayNetworkHandler.class)
 public class ClientPlayNetworkHandlerMixin {
     //? >=1.21.10 {
-    /*@Inject(method = "onPlayerList", at = @At("HEAD"))
+    @Inject(method = "onPlayerList", at = @At("HEAD"))
     private void circuitCore$onPlayerAdded(PlayerListS2CPacket packet, CallbackInfo ci) {
         ClientWorld world = MinecraftClient.getInstance().world;
         if (world == null) return;
@@ -41,5 +41,5 @@ public class ClientPlayNetworkHandlerMixin {
             }
         }
     }
-    *///? }
+    //? }
 }

@@ -9,7 +9,7 @@ import net.minecraft.item.ItemUsageContext;
 import net.minecraft.util.ActionResult;
 import net.minecraft.util.Hand;
 //? 1.21.1
-import net.minecraft.util.TypedActionResult;
+//import net.minecraft.util.TypedActionResult;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import org.aussiebox.circuit_core.client.helper.PlayerExclusiveItemClientHelper;
@@ -25,23 +25,23 @@ public abstract class ItemMixin {
     public abstract Item asItem();
 
     //? 1.21.1 {
-    @Inject(method = "use", at = @At("HEAD"), cancellable = true)
+    /*@Inject(method = "use", at = @At("HEAD"), cancellable = true)
     private void circuitCore$cancelUseItem(World world, PlayerEntity user, Hand hand, CallbackInfoReturnable<TypedActionResult<ItemStack>> cir) {
         if (!PlayerExclusiveItemClientHelper.playerCanGet(asItem())) {
             cir.setReturnValue(TypedActionResult.fail(user.getStackInHand(hand)));
             cir.cancel();
         }
     }
-    //? }
+    *///? }
     //? >=1.21.8 {
-    /*@Inject(method = "use", at = @At("HEAD"), cancellable = true)
+    @Inject(method = "use", at = @At("HEAD"), cancellable = true)
     private void circuitCore$cancelUseItem(World world, PlayerEntity user, Hand hand, CallbackInfoReturnable<ActionResult> cir) {
         if (!PlayerExclusiveItemClientHelper.playerCanGet(asItem())) {
             cir.setReturnValue(ActionResult.FAIL);
             cir.cancel();
         }
     }
-    *///? }
+    //? }
 
     @Inject(method = "useOnBlock", at = @At("HEAD"), cancellable = true)
     private void circuitCore$cancelUseOnBlock(ItemUsageContext context, CallbackInfoReturnable<ActionResult> cir) {
@@ -61,9 +61,9 @@ public abstract class ItemMixin {
 
     @Inject(method = "canMine", at = @At("HEAD"), cancellable = true)
     //? 1.21.1
-    private void circuitCore$cancelMine(BlockState state, World world, BlockPos pos, PlayerEntity miner, CallbackInfoReturnable<Boolean> cir) {
+    //private void circuitCore$cancelMine(BlockState state, World world, BlockPos pos, PlayerEntity miner, CallbackInfoReturnable<Boolean> cir) {
     //? >=1.21.8
-    //private void circuitCore$cancelMine(ItemStack stack, BlockState state, World world, BlockPos pos, LivingEntity user, CallbackInfoReturnable<Boolean> cir) {
+    private void circuitCore$cancelMine(ItemStack stack, BlockState state, World world, BlockPos pos, LivingEntity user, CallbackInfoReturnable<Boolean> cir) {
         if (!PlayerExclusiveItemClientHelper.playerCanGet(asItem())) {
             cir.setReturnValue(false);
             cir.cancel();

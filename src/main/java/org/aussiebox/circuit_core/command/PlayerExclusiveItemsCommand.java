@@ -8,9 +8,9 @@ import net.minecraft.command.argument.IdentifierArgumentType;
 import net.minecraft.command.argument.RegistryEntryReferenceArgumentType;
 import net.minecraft.command.argument.RegistryKeyArgumentType;
 //? 1.21.11 {
-/*import net.minecraft.command.DefaultPermissions;
+import net.minecraft.command.DefaultPermissions;
 import net.minecraft.command.permission.PermissionCheck;
-*///? }
+//? }
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.Item;
 import net.minecraft.item.Items;
@@ -30,17 +30,17 @@ import java.util.Optional;
 
 public class PlayerExclusiveItemsCommand {
     //? 1.21.11
-    //public static final PermissionCheck PERMISSION_CHECK = new PermissionCheck.Require(DefaultPermissions.GAMEMASTERS);
+    public static final PermissionCheck PERMISSION_CHECK = new PermissionCheck.Require(DefaultPermissions.GAMEMASTERS);
 
     public static void register(CommandDispatcher<ServerCommandSource> dispatcher, CommandRegistryAccess registryAccess) {
         dispatcher.register(
                 CommandManager.literal("exclusive_item")
                         //? 1.21.11
-                        //.requires(CommandManager.requirePermissionLevel(PERMISSION_CHECK))
+                        .requires(CommandManager.requirePermissionLevel(PERMISSION_CHECK))
                         //? 1.21.8 && 1.21.10
                         //.requires(CommandManager.requirePermissionLevel(2))
                         //? 1.21.1
-                        .requires(source -> source.hasPermissionLevel(2))
+                        //.requires(source -> source.hasPermissionLevel(2))
                         .then(CommandManager.literal("add")
                                 .then(CommandManager.argument("item", new IdentifierArgumentType())
                                         .suggests((context, builder) -> {

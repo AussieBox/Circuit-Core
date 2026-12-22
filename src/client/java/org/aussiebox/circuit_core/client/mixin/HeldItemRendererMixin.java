@@ -63,9 +63,10 @@ public abstract class HeldItemRendererMixin {
                 .mul(matrices.peek().getPositionMatrix().getNormalizedRotation(new Quaternionf()));
         Quaternionf stackRotInv = new Quaternionf(stackRot).conjugate();
 
-        // Blockbench applies bone positions as (-x, y, z) in the parent (camera) space
+        // Blockbench applies bone positions as (-x, y, z) in the parent (camera) space.
+        // Mirror X for the left hand so the animation offset is reflected across the view.
         Vector3f offset = new Vector3f(
-                (float) (-position.x / 16.0),
+                (float) ((leftHanded ? position.x : -position.x) / 16.0),
                 (float) (position.y / 16.0),
                 (float) (position.z / 16.0)
         );
@@ -77,7 +78,15 @@ public abstract class HeldItemRendererMixin {
         Transformation display = ItemModelExporter.getDisplay(itemRenderState);
         Quaternionf displayRot = ItemModelExporter.getDisplayRotation(display, leftHanded);
         Vector3f pivot = ItemModelExporter.getDisplayTranslation(display, leftHanded);
-        Quaternionf restRot = leftHanded ? new Quaternionf(displayRot.x, -displayRot.y, -displayRot.z, displayRot.w) : new Quaternionf(displayRot);
+
+        // Animations are authored against the right-hand Blockbench rig. For the left hand, mirror the right hand's
+        // rotation delta across the view's vertical plane (x -> -x), then apply it on top of the left-hand rest pose.
+        Quaternionf restRot = new Quaternionf(displayRot);
+        if (leftHanded) {
+            ItemRenderState rightHandState = new ItemRenderState();
+            this.itemModelManager.clearAndUpdate(rightHandState, stack, ItemDisplayContext.FIRST_PERSON_RIGHT_HAND, entity.getEntityWorld(), entity, entity.getId() + ItemDisplayContext.FIRST_PERSON_RIGHT_HAND.ordinal());
+            restRot = ItemModelExporter.getDisplayRotation(ItemModelExporter.getDisplay(rightHandState), false);
+        }
         Vector3f rest = ItemModelExporter.toBlockbenchRotation(restRot);
         // Blockbench adds keyframe rotations to the bone's Euler angles as (-x, -y, +z), around the item's centre.
         Quaternionf deltaRot = new Quaternionf().rotationZYX(

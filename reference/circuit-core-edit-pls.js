@@ -79,22 +79,31 @@ export function fpModelFormat() {
                     }
                 });
 
-                const HAND = [13.35, 1.7, -1.5];
+                // Right hand in the Blockbench preview: the editor locks its camera to
+                // (0, 24, 32.4) looking down -Z, and vanilla places the right hand at
+                // (0.56, -0.52, -0.72) blocks from the camera, i.e. (8.96, 15.68, 20.88) here.
+                const HAND = [8.96, 15.68, 20.88];
                 const origin = HAND.V3_add(display.applied_translation);
                 const group = new Group({
                     name: "Item",
                     origin,
                     rotation: display.blockbench_rotation
                 }).init();
-                group.scale = display.scale;
 
+                // Bone groups cannot scale in Blockbench, so bake the display scale into the
+                // vertices relative to the shared origin.
+                const scale = display.scale;
                 for (const f of data.faces) {
                     const mesh = new Mesh({
                         name: "face",
                         origin,
                         vertices: {}
                     }).addTo(group).init();
-                    const keys = mesh.addVertices(...f.vertices.map(v => [v[0] - 8, v[1] - 8, v[2] - 8]));
+                    const keys = mesh.addVertices(...f.vertices.map(v => [
+                        (v[0] - 8) * scale[0],
+                        (v[1] - 8) * scale[1],
+                        (v[2] - 8) * scale[2]
+                    ]));
                     const uv = {};
                     keys.forEach((k, i) => uv[k] = f.uv[i]);
                     mesh.addFaces(new MeshFace(mesh, {

@@ -13,7 +13,7 @@ import net.minecraft.screen.slot.Slot;
 import net.minecraft.text.Text;
 import net.minecraft.util.*;
 //? 1.21.1
-import net.minecraft.world.World;
+//import net.minecraft.world.World;
 import net.minecraft.world.World;
 import org.aussiebox.circuit_core.client.helper.PlayerExclusiveItemClientHelper;
 import org.aussiebox.circuit_core.helper.PlayerExclusiveItemHelper;
@@ -32,23 +32,23 @@ public abstract class ItemStackMixin {
     public abstract Item getItem();
 
     //? 1.21.1 {
-    @Inject(method = "use", at = @At("HEAD"), cancellable = true)
+    /*@Inject(method = "use", at = @At("HEAD"), cancellable = true)
     private void circuitCore$cancelUseItem(World world, PlayerEntity user, Hand hand, CallbackInfoReturnable<TypedActionResult<ItemStack>> cir) {
         if (!PlayerExclusiveItemClientHelper.playerCanGet(getItem())) {
             cir.setReturnValue(TypedActionResult.fail(user.getStackInHand(hand)));
             cir.cancel();
         }
     }
-    //? }
+    *///? }
     //? >=1.21.8 {
-    /*@Inject(method = "use", at = @At("HEAD"), cancellable = true)
+    @Inject(method = "use", at = @At("HEAD"), cancellable = true)
     private void circuitCore$cancelUseItem(World world, PlayerEntity user, Hand hand, CallbackInfoReturnable<ActionResult> cir) {
         if (!PlayerExclusiveItemClientHelper.playerCanGet(getItem())) {
             cir.setReturnValue(ActionResult.FAIL);
             cir.cancel();
         }
     }
-    *///? }
+    //? }
 
     @Inject(method = "useOnBlock", at = @At("HEAD"), cancellable = true)
     private void circuitCore$cancelUseOnBlock(ItemUsageContext context, CallbackInfoReturnable<ActionResult> cir) {

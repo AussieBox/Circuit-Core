@@ -92,22 +92,22 @@ public abstract class PlayerEntityMixin extends LivingEntity implements Exclusiv
     }
 
     //? 1.21.1 {
-    @Inject(method = "<init>", at = @At("RETURN"))
+    /*@Inject(method = "<init>", at = @At("RETURN"))
     private void circuitCore$initAllowedItems(World genericWorld, BlockPos pos, float yaw, GameProfile gameProfile, CallbackInfo ci) {
         if (!(genericWorld instanceof ServerWorld world)) return;
         PlayerExclusiveItemsPersistentState state = PlayerExclusiveItemsPersistentState.getServerState(world);
         allowedItems.addAll(state.allPlayerCanGet(gameProfile.getId()));
     }
-    //? }
+    *///? }
     //? >=1.21.8 {
-    /*@Inject(method = "<init>", at = @At("RETURN"))
+    @Inject(method = "<init>", at = @At("RETURN"))
     private void circuitCore$initAllowedItems(World genericWorld, GameProfile profile, CallbackInfo ci) {
         if (!(genericWorld instanceof ServerWorld world)) return;
         PlayerExclusiveItemsPersistentState state = PlayerExclusiveItemsPersistentState.getServerState(world);
         //? 1.21.8
         //allowedItems.addAll(state.allPlayerCanGet(profile.getId()));
         //? >=1.21.10
-        //allowedItems.addAll(state.allPlayerCanGet(profile.id()));
+        allowedItems.addAll(state.allPlayerCanGet(profile.id()));
     }
-    *///? }
+    //? }
 }
