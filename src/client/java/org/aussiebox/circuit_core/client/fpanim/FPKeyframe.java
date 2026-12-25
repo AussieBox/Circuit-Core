@@ -2,7 +2,10 @@ package org.aussiebox.circuit_core.client.fpanim;
 
 import com.zigythebird.playeranimcore.easing.EasingType;
 import org.jetbrains.annotations.Nullable;
-import team.unnamed.mocha.parser.ast.Expression;
+//? <26.4
+//import team.unnamed.mocha.parser.ast.Expression;
+//? 26.4
+import org.redlance.mocha.parser.ast.Expression;
 
 import java.util.List;
 

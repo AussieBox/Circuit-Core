@@ -11,7 +11,7 @@ public class StonecutterUtil {
         //return player.getServer();
         //? 1.21.8
         //return player.getWorld().getServer();
-        //? 1.21.10 || 1.21.11
+        //? 1.21.10 || 1.21.11 || 26.4
         return player.getEntityWorld().getServer();
     }
 

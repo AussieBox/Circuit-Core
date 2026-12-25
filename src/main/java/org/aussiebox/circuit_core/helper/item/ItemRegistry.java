@@ -1,7 +1,10 @@
 package org.aussiebox.circuit_core.helper.item;
 
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
-import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
+//? <26.4
+//import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
+//? 26.4
+import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.minecraft.item.BlockItem;
 import net.minecraft.item.Item;
 import net.minecraft.registry.Registries;
@@ -34,7 +37,7 @@ public class ItemRegistry {
             }
         }
 
-        ItemGroupEvents.MODIFY_ENTRIES_ALL.register((group, entries) -> {
+        CreativeModeTabEvents.MODIFY_OUTPUT_ALL.register((group, entries) -> {
             Identifier currentGroupId = Registries.ITEM_GROUP.getId(group);
             if (currentGroupId != null && groupedItems.containsKey(currentGroupId)) {
                 for (Item item : groupedItems.get(currentGroupId)) {

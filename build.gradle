@@ -1,5 +1,5 @@
 plugins {
-    id 'fabric-loom' version '1.16.1'
+    id 'fabric-loom' version '1.20-SNAPSHOT'
     id 'maven-publish'
     id 'io.freefair.lombok' version '9.0.0'
     id "me.modmuss50.mod-publish-plugin" version "2.0.1"
@@ -32,15 +32,22 @@ loom {
     accessWidenerPath = rootProject.layout.projectDirectory.file("src/main/resources/circuit_core.classtweaker")
 }
 
+afterEvaluate {
+    sourceSets {
+        client {
+            compileClasspath += sourceSets.main.compileClasspath
+            runtimeClasspath += sourceSets.main.runtimeClasspath
+        }
+    }
+}
+
 repositories {
-    // Add repositories to retrieve artifacts from in here.
-    // You should only use this when depending on other mods because
-    // Loom adds the essential maven repositories to download Minecraft and libraries from automatically.
-    // See https://docs.gradle.org/current/userguide/declaring_repositories.html
-    // for more information about repositories.
     maven {
         name = "RedlanceMinecraft"
         url = "https://repo.redlance.org/public"
+    }
+    maven {
+        url = "https://repo.codemc.io/repository/relativitymc/"
     }
     exclusiveContent {
         forRepository {
@@ -61,21 +68,30 @@ repositories {
 }
 
 dependencies {
-    // To change the versions see the gradle.properties file
     minecraft "com.mojang:minecraft:${sc.current.version}"
     mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
     modImplementation "net.fabricmc:fabric-loader:${property('fabric_loader')}"
 
     modImplementation "net.fabricmc.fabric-api:fabric-api:${property('fabric_api')}"
 
-    modApi ("com.zigythebird.playeranim:PlayerAnimationLibFabric:${property('pal_version')}") {
-        exclude group: "net.fabricmc", module: "fabric-loader"
-        exclude group: "net.fabricmc.fabric-api"
-        exclude group: "io.github.llamalad7"
+    if (sc.current.version == "26.4") {
+        modApi("com.zigythebird.playeranim:PlayerAnimationLibFabric:${property('pal_version')}") {
+            exclude group: "net.fabricmc", module: "fabric-loader"
+            exclude group: "net.fabricmc.fabric-api"
+            exclude group: "io.github.llamalad7"
+        }
+        implementation("org.redlance.mochafloats:runtime:6.3.0")
+        implementation("org.redlance.mochafloats:runtime-compiler:6.3.0")
+    } else {
+        modApi("com.zigythebird.playeranim:PlayerAnimationLibFabric:${property('pal_version')}") {
+            exclude group: "net.fabricmc", module: "fabric-loader"
+            exclude group: "net.fabricmc.fabric-api"
+            exclude group: "io.github.llamalad7"
+        }
+        include "com.zigythebird.playeranim:PlayerAnimationLibFabric:${property('pal_version')}"
     }
-    include "com.zigythebird.playeranim:PlayerAnimationLibFabric:${property('pal_version')}"
 
-    modRuntimeOnly ("me.djtheredstoner:DevAuth-${property('devauth_module')}:${property('devauth_version')}") // Fix being transitive for some reason?
+    modRuntimeOnly ("me.djtheredstoner:DevAuth-${property('devauth_module')}:${property('devauth_version')}")
 }
 
 processResources {
@@ -93,10 +109,12 @@ processResources {
 }
 
 def targetJavaVersion =
-        sc.current.parsed.matches('>=1.20.6') ? JavaVersion.VERSION_21 :
-                sc.current.parsed.matches('>=1.18')   ? JavaVersion.VERSION_17 :
-                        sc.current.parsed.matches('>=1.17')   ? JavaVersion.VERSION_16 :
-                                JavaVersion.VERSION_1_8
+        sc.current.parsed.matches('>=26.1') ? JavaVersion.VERSION_25 :
+                sc.current.parsed.matches('>=1.20.6') ? JavaVersion.VERSION_21 :
+                        sc.current.parsed.matches('>=1.18')   ? JavaVersion.VERSION_17 :
+                                sc.current.parsed.matches('>=1.17')   ? JavaVersion.VERSION_16 :
+                                        JavaVersion.VERSION_1_8
+
 java {
     withSourcesJar()
     sourceCompatibility = targetJavaVersion
@@ -125,14 +143,14 @@ publishMods {
     type = STABLE
 
     modrinth {
-        accessToken = providers.gradleProperty("token.modrinth.publish")
+        accessToken = System.getenv("token.modrinth.publish")
         projectId = "WsxvKe6j"
         minecraftVersions.add("${sc.current.version}")
         embeds("player-animation-library")
         projectDescription = providers.fileContents(rootProject.layout.projectDirectory.file("README.md")).asText
     }
     github {
-        accessToken = providers.gradleProperty("token.github.publish")
+        accessToken = System.getenv("token.github.publish")
         repository = "AussieBox/Circuit-Core"
         commitish = "main"
         tagName = "${sc.current.version}/${property('mod_version')}"

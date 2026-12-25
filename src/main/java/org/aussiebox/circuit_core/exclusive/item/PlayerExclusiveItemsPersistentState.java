@@ -10,14 +10,17 @@ import net.minecraft.nbt.NbtOps;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.RegistryKey;
 import net.minecraft.registry.RegistryKeys;
-import net.minecraft.registry.RegistryWrapper;
+//? <26.4 {
+/*import net.minecraft.registry.RegistryWrapper;
 import net.minecraft.registry.entry.RegistryEntry;
+*///? }
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.Uuids;
 import net.minecraft.world.PersistentState;
 import net.minecraft.world.PersistentStateManager;
 //? >= 1.21.8
 import net.minecraft.world.PersistentStateType;
+import org.aussiebox.circuit_core.CircuitCore;
 import org.aussiebox.circuit_core.helper.PlayerExclusiveItemHelper;
 
 import java.util.*;
@@ -39,7 +42,10 @@ public class PlayerExclusiveItemsPersistentState extends PersistentState {
     );
 
     public static final PersistentStateType<PlayerExclusiveItemsPersistentState> TYPE = new PersistentStateType<>(
-            "exclusive_items",
+            //? <26.4
+            //"exclusive_items",
+            //? 26.4
+            CircuitCore.id("exclusive_items"),
             PlayerExclusiveItemsPersistentState::new,
             CODEC,
             null

@@ -1,21 +1,19 @@
 package org.aussiebox.circuit_core.client.mixin;
 
-import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.item.ItemModelManager;
 import net.minecraft.client.network.AbstractClientPlayerEntity;
 import net.minecraft.client.render.OverlayTexture;
 import net.minecraft.client.render.command.OrderedRenderCommandQueue;
 import net.minecraft.client.render.item.HeldItemRenderer;
 import net.minecraft.client.render.item.ItemRenderState;
-import net.minecraft.client.render.item.model.ItemModel;
 import net.minecraft.client.render.model.json.Transformation;
+//? 26.4 {
+import net.minecraft.client.render.state.ArmsRenderState;
+import net.minecraft.client.render.state.OverlayRenderState;
+//? }
 import net.minecraft.client.util.math.MatrixStack;
-import net.minecraft.component.DataComponentTypes;
-import net.minecraft.entity.LivingEntity;
 import net.minecraft.item.ItemDisplayContext;
 import net.minecraft.item.ItemStack;
-import net.minecraft.registry.Registries;
 import net.minecraft.util.Arm;
 import net.minecraft.util.Hand;
 import net.minecraft.util.math.Vec3d;
@@ -24,27 +22,43 @@ import org.aussiebox.circuit_core.client.fpanim.ItemModelExporter;
 import org.aussiebox.circuit_core.client.fpanim.collector.FirstPersonAnimationCollector;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
-import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
-import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(HeldItemRenderer.class)
 public abstract class HeldItemRendererMixin {
-    @Shadow
-    protected abstract void renderArmHoldingItem(MatrixStack par1, OrderedRenderCommandQueue par2, int par3, float par4, float par5, Arm par6);
+    //? <26.4
+    //@Shadow protected abstract void renderArmHoldingItem(MatrixStack par1, OrderedRenderCommandQueue par2, int par3, float par4, float par5, Arm par6);
+    //? 26.4
+    @Shadow protected abstract void renderArmHoldingItem(final MatrixStack matrices, final OrderedRenderCommandQueue queue, final int light, final float equipProgress, final float swingProgress, final Hand hand, final Arm arm, final OverlayRenderState overlayRenderState);
 
-    @Shadow
-    @Final
-    private ItemModelManager itemModelManager;
+    //? <26.4
+    //@Shadow @Final private ItemModelManager itemModelManager;
 
-    @Inject(method = "renderItem(Lnet/minecraft/entity/LivingEntity;Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemDisplayContext;Lnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/command/OrderedRenderCommandQueue;I)V", at = @At("HEAD"), cancellable = true)
+    //? <26.4 {
+    /*//@Inject(method = "renderItem(Lnet/minecraft/entity/LivingEntity;Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemDisplayContext;Lnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/command/OrderedRenderCommandQueue;I)V", at = @At("HEAD"), cancellable = true)
     private void circuitCore$animateItem(LivingEntity entity, ItemStack stack, ItemDisplayContext renderMode, MatrixStack matrices, OrderedRenderCommandQueue orderedRenderCommandQueue, int light, CallbackInfo ci) {
-        if (stack.isEmpty() || entity != MinecraftClient.getInstance().player || !(entity instanceof AbstractClientPlayerEntity player)) return;
-        if (renderMode != ItemDisplayContext.FIRST_PERSON_RIGHT_HAND && renderMode != ItemDisplayContext.FIRST_PERSON_LEFT_HAND) return;
+    *///? }
+    //? 26.4 {
+    @Inject(method = "renderFirstPersonItem", at = @At("HEAD"), cancellable = true)
+    private void circuitCore$animateItem(OverlayRenderState overlayRenderState, ArmsRenderState armsRenderState, float tickProgress, float pitch, Hand hand, float swingProgress, ItemStack stack, float equipProgress, MatrixStack matrices, OrderedRenderCommandQueue orderedRenderCommandQueue, int light, CallbackInfo ci) {
+    //? }
+
+        if (stack.isEmpty() || !(MinecraftClient.getInstance().player instanceof AbstractClientPlayerEntity player)) return;
+        //? 26.4 {
+        Arm arm = hand == Hand.MAIN_HAND
+                ? overlayRenderState.player.mainArm
+                : overlayRenderState.player.mainArm.getOpposite();
+
+        ItemDisplayContext renderMode = arm == Arm.RIGHT
+                ? ItemDisplayContext.FIRST_PERSON_RIGHT_HAND
+                : ItemDisplayContext.FIRST_PERSON_LEFT_HAND;
+        //? }
+        //? <26.4
+        //if (renderMode != ItemDisplayContext.FIRST_PERSON_RIGHT_HAND && renderMode != ItemDisplayContext.FIRST_PERSON_LEFT_HAND) return;
         boolean leftHanded = renderMode == ItemDisplayContext.FIRST_PERSON_LEFT_HAND;
 //        if (leftHanded != (player.getMainArm() == Arm.LEFT)) return;
 
@@ -74,7 +88,10 @@ public abstract class HeldItemRendererMixin {
         matrices.translate(offset.x, offset.y, offset.z);
 
         ItemRenderState itemRenderState = new ItemRenderState();
-        this.itemModelManager.clearAndUpdate(itemRenderState, stack, renderMode, entity.getEntityWorld(), entity, entity.getId() + renderMode.ordinal());
+        //? <26.4
+        //this.itemModelManager.clearAndUpdate(itemRenderState, stack, renderMode, player.getEntityWorld(), player, player.getId() + renderMode.ordinal());
+        //? 26.4
+        MinecraftClient.getInstance().getItemModelManager().clearAndUpdate(itemRenderState, stack, renderMode, player.getEntityWorld(), player, player.getId() + renderMode.ordinal());
         Transformation display = ItemModelExporter.getDisplay(itemRenderState);
         Quaternionf displayRot = ItemModelExporter.getDisplayRotation(display, leftHanded);
         Vector3f pivot = ItemModelExporter.getDisplayTranslation(display, leftHanded);
@@ -84,7 +101,10 @@ public abstract class HeldItemRendererMixin {
         Quaternionf restRot = new Quaternionf(displayRot);
         if (leftHanded) {
             ItemRenderState rightHandState = new ItemRenderState();
-            this.itemModelManager.clearAndUpdate(rightHandState, stack, ItemDisplayContext.FIRST_PERSON_RIGHT_HAND, entity.getEntityWorld(), entity, entity.getId() + ItemDisplayContext.FIRST_PERSON_RIGHT_HAND.ordinal());
+            //? <26.4
+            //this.itemModelManager.clearAndUpdate(rightHandState, stack, ItemDisplayContext.FIRST_PERSON_RIGHT_HAND, player.getEntityWorld(), player, player.getId() + ItemDisplayContext.FIRST_PERSON_RIGHT_HAND.ordinal());
+            //? 26.4
+            MinecraftClient.getInstance().getItemModelManager().clearAndUpdate(rightHandState, stack, ItemDisplayContext.FIRST_PERSON_RIGHT_HAND, player.getEntityWorld(), player, player.getId() + ItemDisplayContext.FIRST_PERSON_RIGHT_HAND.ordinal());
             restRot = ItemModelExporter.getDisplayRotation(ItemModelExporter.getDisplay(rightHandState), false);
         }
         Vector3f rest = ItemModelExporter.toBlockbenchRotation(restRot);
@@ -108,7 +128,15 @@ public abstract class HeldItemRendererMixin {
     }
 
     @Inject(method = "renderFirstPersonItem", at = @At("RETURN"))
-    private void circuitCore$renderArmIfNecessary(AbstractClientPlayerEntity player, float tickProgress, float pitch, Hand hand, float swingProgress, ItemStack item, float equipProgress, MatrixStack matrices, OrderedRenderCommandQueue orderedRenderCommandQueue, int light, CallbackInfo ci) {
+    //? <26.4
+    //private void circuitCore$renderArmIfNecessary(AbstractClientPlayerEntity player, float tickProgress, float pitch, Hand hand, float swingProgress, ItemStack item, float equipProgress, MatrixStack matrices, OrderedRenderCommandQueue orderedRenderCommandQueue, int light, CallbackInfo ci) {
+    //? 26.4
+    private void circuitCore$renderArmIfNecessary(OverlayRenderState overlayRenderState, ArmsRenderState armsRenderState, float tickProgress, float pitch, Hand hand, float swingProgress, ItemStack item, float equipProgress, MatrixStack matrices, OrderedRenderCommandQueue orderedRenderCommandQueue, int light, CallbackInfo ci) {
+        //? 26.4 {
+        AbstractClientPlayerEntity player = MinecraftClient.getInstance().player;
+        if (player == null) return;
+        //?}
+
         FirstPersonAnimation animation = FirstPersonAnimationCollector.ANIMATIONS.getOrDefault(player.circuitCore$getAnimation(), null);
         if (animation == null || !animation.hasArmKeyframes()) return;
 
@@ -117,13 +145,19 @@ public abstract class HeldItemRendererMixin {
 
         if (!item.isEmpty()) {
             matrices.push();
-            renderArmHoldingItem(matrices, orderedRenderCommandQueue, light, equipProgress, swingProgress, arm);
+            //? <26.4
+            //renderArmHoldingItem(matrices, orderedRenderCommandQueue, light, equipProgress, swingProgress, arm);
+            //? 26.4
+            renderArmHoldingItem(matrices, orderedRenderCommandQueue, light, equipProgress, swingProgress, hand, arm, overlayRenderState);
             matrices.pop();
         }
 
         if (arm == player.getMainArm().getOpposite()) {
             matrices.push();
-            renderArmHoldingItem(matrices, orderedRenderCommandQueue, light, equipProgress, swingProgress, arm);
+            //? <26.4
+            //renderArmHoldingItem(matrices, orderedRenderCommandQueue, light, equipProgress, swingProgress, arm);
+            //? 26.4
+            renderArmHoldingItem(matrices, orderedRenderCommandQueue, light, equipProgress, swingProgress, hand, arm, overlayRenderState);
             matrices.pop();
         }
     }

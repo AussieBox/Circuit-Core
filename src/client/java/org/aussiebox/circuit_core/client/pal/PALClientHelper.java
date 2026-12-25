@@ -106,8 +106,14 @@ public class PALClientHelper {
             if (data.stack.get() != null) {
                 Hand hand = data.activeHand.get();
                 if (hand == Hand.AUTO) {
-                    if (MinecraftClient.getInstance().player.getStackInHand(net.minecraft.util.Hand.MAIN_HAND).isOf(animation.data.expectedItem.get())) hand = Hand.MAIN_HAND;
+                    //? <26.4 {
+                    /*if (MinecraftClient.getInstance().player.getStackInHand(net.minecraft.util.Hand.MAIN_HAND).isOf(animation.data.expectedItem.get())) hand = Hand.MAIN_HAND;
                     else if (MinecraftClient.getInstance().player.getStackInHand(net.minecraft.util.Hand.OFF_HAND).isOf(animation.data.expectedItem.get())) hand = Hand.OFF_HAND;
+                    *///? }
+                    //? 26.4 {
+                    if (MinecraftClient.getInstance().player.getStackInHand(net.minecraft.util.Hand.MAIN_HAND).is(animation.data.expectedItem.get())) hand = Hand.MAIN_HAND;
+                    else if (MinecraftClient.getInstance().player.getStackInHand(net.minecraft.util.Hand.OFF_HAND).is(animation.data.expectedItem.get())) hand = Hand.OFF_HAND;
+                    //? }
                 }
                 if (hand == Hand.MAIN_HAND) {
                     if (ItemStack.areItemsAndComponentsEqual(stack, data.stack.get()) && ItemStack.areItemsAndComponentsEqual(MinecraftClient.getInstance().player.getMainHandStack(), stack) && behavior.lockSlotWithStack) return true;
@@ -148,8 +154,14 @@ public class PALClientHelper {
             int hotbarSlot = MinecraftClient.getInstance().player.getInventory().getSelectedSlot();
             Hand hand = data.activeHand.get();
             if (hand == Hand.AUTO) {
-                if (MinecraftClient.getInstance().player.getStackInHand(net.minecraft.util.Hand.MAIN_HAND).isOf(animation.data.expectedItem.get())) hand = Hand.MAIN_HAND;
+                //? <26.4 {
+                /*if (MinecraftClient.getInstance().player.getStackInHand(net.minecraft.util.Hand.MAIN_HAND).isOf(animation.data.expectedItem.get())) hand = Hand.MAIN_HAND;
                 else if (MinecraftClient.getInstance().player.getStackInHand(net.minecraft.util.Hand.OFF_HAND).isOf(animation.data.expectedItem.get())) hand = Hand.OFF_HAND;
+                *///? }
+                //? 26.4 {
+                if (MinecraftClient.getInstance().player.getStackInHand(net.minecraft.util.Hand.MAIN_HAND).is(animation.data.expectedItem.get())) hand = Hand.MAIN_HAND;
+                else if (MinecraftClient.getInstance().player.getStackInHand(net.minecraft.util.Hand.OFF_HAND).is(animation.data.expectedItem.get())) hand = Hand.OFF_HAND;
+                //? }
             }
             if (hand == Hand.MAIN_HAND) {
                 if (slotIndex == hotbarSlot && behavior.lockSlotWithStack) return true;
@@ -191,8 +203,14 @@ public class PALClientHelper {
             if (data.stack.get() != null) {
                 Hand hand = data.activeHand.get();
                 if (hand == Hand.AUTO) {
-                    if (MinecraftClient.getInstance().player.getStackInHand(net.minecraft.util.Hand.MAIN_HAND).isOf(animation.data.expectedItem.get())) hand = Hand.MAIN_HAND;
+                    //? <26.4 {
+                    /*if (MinecraftClient.getInstance().player.getStackInHand(net.minecraft.util.Hand.MAIN_HAND).isOf(animation.data.expectedItem.get())) hand = Hand.MAIN_HAND;
                     else if (MinecraftClient.getInstance().player.getStackInHand(net.minecraft.util.Hand.OFF_HAND).isOf(animation.data.expectedItem.get())) hand = Hand.OFF_HAND;
+                    *///? }
+                    //? 26.4 {
+                    if (MinecraftClient.getInstance().player.getStackInHand(net.minecraft.util.Hand.MAIN_HAND).is(animation.data.expectedItem.get())) hand = Hand.MAIN_HAND;
+                    else if (MinecraftClient.getInstance().player.getStackInHand(net.minecraft.util.Hand.OFF_HAND).is(animation.data.expectedItem.get())) hand = Hand.OFF_HAND;
+                    //? }
                 }
                 if (hand == Hand.MAIN_HAND) {
                     if (slotIndex == hotbarSlot && ItemStack.areItemsAndComponentsEqual(stack, data.stack.get()) && ItemStack.areItemsAndComponentsEqual(MinecraftClient.getInstance().player.getMainHandStack(), stack) && behavior.lockSlotWithStack) return true;
@@ -230,8 +248,14 @@ public class PALClientHelper {
             if (data.stack.get() != null) {
                 Hand hand = data.activeHand.get();
                 if (hand == Hand.AUTO) {
-                    if (MinecraftClient.getInstance().player.getStackInHand(net.minecraft.util.Hand.MAIN_HAND).isOf(animation.data.expectedItem.get())) hand = Hand.MAIN_HAND;
+                    //? <26.4 {
+                    /*if (MinecraftClient.getInstance().player.getStackInHand(net.minecraft.util.Hand.MAIN_HAND).isOf(animation.data.expectedItem.get())) hand = Hand.MAIN_HAND;
                     else if (MinecraftClient.getInstance().player.getStackInHand(net.minecraft.util.Hand.OFF_HAND).isOf(animation.data.expectedItem.get())) hand = Hand.OFF_HAND;
+                    *///? }
+                    //? 26.4 {
+                    if (MinecraftClient.getInstance().player.getStackInHand(net.minecraft.util.Hand.MAIN_HAND).is(animation.data.expectedItem.get())) hand = Hand.MAIN_HAND;
+                    else if (MinecraftClient.getInstance().player.getStackInHand(net.minecraft.util.Hand.OFF_HAND).is(animation.data.expectedItem.get())) hand = Hand.OFF_HAND;
+                    //? }
                 }
                 if (hand == Hand.MAIN_HAND && behavior.lockSlotWithStack) return true;
                 if (hand == Hand.OFF_HAND && behavior.lockOtherHand) return true;

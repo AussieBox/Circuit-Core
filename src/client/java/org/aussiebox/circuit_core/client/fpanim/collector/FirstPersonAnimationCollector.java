@@ -19,8 +19,15 @@ import org.aussiebox.circuit_core.client.fpanim.keyframe.PositionKeyframe;
 import org.aussiebox.circuit_core.client.fpanim.keyframe.RotationKeyframe;
 import org.aussiebox.circuit_core.client.fpanim.keyframe.ScaleKeyframe;
 import org.jspecify.annotations.NonNull;
-import team.unnamed.mocha.parser.ast.Expression;
+import org.redlance.mocha.parser.MolangParser;
+//? <26.4 {
+/*import team.unnamed.mocha.parser.ast.Expression;
 import team.unnamed.mocha.parser.ast.FloatExpression;
+*///? }
+//? 26.4 {
+import org.redlance.mocha.parser.ast.Expression;
+import org.redlance.mocha.parser.ast.FloatExpression;
+//? }
 
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
@@ -81,9 +88,37 @@ public class FirstPersonAnimationCollector implements FabricResourceReloader {
                                 if (bone.get("position").isJsonArray()) {
                                     JsonArray values = bone.get("position").getAsJsonArray();
 
-                                    List<Expression> x = CircuitCoreClient.mocha.parse(String.valueOf(values.get(0).getAsString()));
-                                    List<Expression> y = CircuitCoreClient.mocha.parse(String.valueOf(values.get(1).getAsString()));
-                                    List<Expression> z = CircuitCoreClient.mocha.parse(String.valueOf(values.get(2).getAsString()));
+                                    //? <26.4 {
+                                            /*//? <26.4 {
+                                            /^List<Expression> x = CircuitCoreClient.mocha.parse(String.valueOf(values.get(0).getAsString()));
+                                            List<Expression> y = CircuitCoreClient.mocha.parse(String.valueOf(values.get(1).getAsString()));
+                                            List<Expression> z = CircuitCoreClient.mocha.parse(String.valueOf(values.get(2).getAsString()));
+                                            ^///? }
+                                            //? 26.4 {
+                                            List<Expression> x, y, z;
+                                            try (
+                                                    MolangParser px = MolangParser.parser(String.valueOf(values.get(0).getAsString()));
+                                                    MolangParser py = MolangParser.parser(String.valueOf(values.get(1).getAsString()));
+                                                    MolangParser pz = MolangParser.parser(String.valueOf(values.get(2).getAsString()))
+                                            ) {
+                                                x = px.parseAll();
+                                                y = py.parseAll();
+                                                z = pz.parseAll();
+                                            }
+                                            //? }
+                                            *///? }
+                                            //? 26.4 {
+                                            List<Expression> x, y, z;
+                                            try (
+                                                    MolangParser px = MolangParser.parser(String.valueOf(values.get(0).getAsString()));
+                                                    MolangParser py = MolangParser.parser(String.valueOf(values.get(1).getAsString()));
+                                                    MolangParser pz = MolangParser.parser(String.valueOf(values.get(2).getAsString()))
+                                            ) {
+                                                x = px.parseAll();
+                                                y = py.parseAll();
+                                                z = pz.parseAll();
+                                            }
+                                            //? }
 
                                     List<List<Expression>> position = new ArrayList<>(List.of(x, y, z));
 
@@ -109,9 +144,37 @@ public class FirstPersonAnimationCollector implements FabricResourceReloader {
                                                     JsonUtil.jsonArrayToList(JsonUtil.getAsJsonArray(frameData, "easingArgs"), ele -> Collections.singletonList(FloatExpression.of(ele.getAsFloat()))) :
                                                     new ArrayList<>();
 
-                                            List<Expression> x = CircuitCoreClient.mocha.parse(String.valueOf(values.get(0).getAsString()));
+                                            //? <26.4 {
+                                            /*//? <26.4 {
+                                            /^List<Expression> x = CircuitCoreClient.mocha.parse(String.valueOf(values.get(0).getAsString()));
                                             List<Expression> y = CircuitCoreClient.mocha.parse(String.valueOf(values.get(1).getAsString()));
                                             List<Expression> z = CircuitCoreClient.mocha.parse(String.valueOf(values.get(2).getAsString()));
+                                            ^///? }
+                                            //? 26.4 {
+                                            List<Expression> x, y, z;
+                                            try (
+                                                    MolangParser px = MolangParser.parser(String.valueOf(values.get(0).getAsString()));
+                                                    MolangParser py = MolangParser.parser(String.valueOf(values.get(1).getAsString()));
+                                                    MolangParser pz = MolangParser.parser(String.valueOf(values.get(2).getAsString()))
+                                            ) {
+                                                x = px.parseAll();
+                                                y = py.parseAll();
+                                                z = pz.parseAll();
+                                            }
+                                            //? }
+                                            *///? }
+                                            //? 26.4 {
+                                            List<Expression> x, y, z;
+                                            try (
+                                                    MolangParser px = MolangParser.parser(String.valueOf(values.get(0).getAsString()));
+                                                    MolangParser py = MolangParser.parser(String.valueOf(values.get(1).getAsString()));
+                                                    MolangParser pz = MolangParser.parser(String.valueOf(values.get(2).getAsString()))
+                                            ) {
+                                                x = px.parseAll();
+                                                y = py.parseAll();
+                                                z = pz.parseAll();
+                                            }
+                                            //? }
 
                                             List<List<Expression>> position = new ArrayList<>(List.of(x, y, z));
 
@@ -126,10 +189,24 @@ public class FirstPersonAnimationCollector implements FabricResourceReloader {
                                             continue;
                                         }
                                         JsonArray values = positionEntry.getValue().getAsJsonArray();
-
-                                        List<Expression> x = CircuitCoreClient.mocha.parse(String.valueOf(values.get(0).getAsString()));
+                                        
+                                        //? <26.4 {
+                                        /*List<Expression> x = CircuitCoreClient.mocha.parse(String.valueOf(values.get(0).getAsString()));
                                         List<Expression> y = CircuitCoreClient.mocha.parse(String.valueOf(values.get(1).getAsString()));
                                         List<Expression> z = CircuitCoreClient.mocha.parse(String.valueOf(values.get(2).getAsString()));
+                                        *///? }
+                                        //? 26.4 {
+                                        List<Expression> x, y, z;
+                                        try (
+                                                MolangParser px = MolangParser.parser(String.valueOf(values.get(0).getAsString()));
+                                                MolangParser py = MolangParser.parser(String.valueOf(values.get(1).getAsString()));
+                                                MolangParser pz = MolangParser.parser(String.valueOf(values.get(2).getAsString()))
+                                        ) {
+                                            x = px.parseAll();
+                                            y = py.parseAll();
+                                            z = pz.parseAll();
+                                        }
+                                        //? }
 
                                         List<List<Expression>> position = new ArrayList<>(List.of(x, y, z));
 
@@ -144,16 +221,44 @@ public class FirstPersonAnimationCollector implements FabricResourceReloader {
                                     }
                                 }
                             }
-                            
+
                             /// -[ ROTATION ] -
 
                             if (bone.has("rotation") && (bone.get("rotation").isJsonObject() || bone.get("rotation").isJsonArray())) {
                                 if (bone.get("rotation").isJsonArray()) {
                                     JsonArray values = bone.get("rotation").getAsJsonArray();
 
-                                    List<Expression> x = CircuitCoreClient.mocha.parse(String.valueOf(values.get(0).getAsString()));
-                                    List<Expression> y = CircuitCoreClient.mocha.parse(String.valueOf(values.get(1).getAsString()));
-                                    List<Expression> z = CircuitCoreClient.mocha.parse(String.valueOf(values.get(2).getAsString()));
+                                    //? <26.4 {
+                                            /*//? <26.4 {
+                                            /^List<Expression> x = CircuitCoreClient.mocha.parse(String.valueOf(values.get(0).getAsString()));
+                                            List<Expression> y = CircuitCoreClient.mocha.parse(String.valueOf(values.get(1).getAsString()));
+                                            List<Expression> z = CircuitCoreClient.mocha.parse(String.valueOf(values.get(2).getAsString()));
+                                            ^///? }
+                                            //? 26.4 {
+                                            List<Expression> x, y, z;
+                                            try (
+                                                    MolangParser px = MolangParser.parser(String.valueOf(values.get(0).getAsString()));
+                                                    MolangParser py = MolangParser.parser(String.valueOf(values.get(1).getAsString()));
+                                                    MolangParser pz = MolangParser.parser(String.valueOf(values.get(2).getAsString()))
+                                            ) {
+                                                x = px.parseAll();
+                                                y = py.parseAll();
+                                                z = pz.parseAll();
+                                            }
+                                            //? }
+                                            *///? }
+                                            //? 26.4 {
+                                            List<Expression> x, y, z;
+                                            try (
+                                                    MolangParser px = MolangParser.parser(String.valueOf(values.get(0).getAsString()));
+                                                    MolangParser py = MolangParser.parser(String.valueOf(values.get(1).getAsString()));
+                                                    MolangParser pz = MolangParser.parser(String.valueOf(values.get(2).getAsString()))
+                                            ) {
+                                                x = px.parseAll();
+                                                y = py.parseAll();
+                                                z = pz.parseAll();
+                                            }
+                                            //? }
 
                                     List<List<Expression>> rotation = new ArrayList<>(List.of(x, y, z));
 
@@ -178,10 +283,24 @@ public class FirstPersonAnimationCollector implements FabricResourceReloader {
                                             List<List<Expression>> easingArgs = frameData.has("easingArgs") ?
                                                     JsonUtil.jsonArrayToList(JsonUtil.getAsJsonArray(frameData, "easingArgs"), ele -> Collections.singletonList(FloatExpression.of(ele.getAsFloat()))) :
                                                     new ArrayList<>();
-
-                                            List<Expression> x = CircuitCoreClient.mocha.parse(String.valueOf(values.get(0).getAsString()));
+                                            
+                                            //? <26.4 {
+                                            /*List<Expression> x = CircuitCoreClient.mocha.parse(String.valueOf(values.get(0).getAsString()));
                                             List<Expression> y = CircuitCoreClient.mocha.parse(String.valueOf(values.get(1).getAsString()));
                                             List<Expression> z = CircuitCoreClient.mocha.parse(String.valueOf(values.get(2).getAsString()));
+                                            *///? }
+                                            //? 26.4 {
+                                            List<Expression> x, y, z;
+                                            try (
+                                                    MolangParser px = MolangParser.parser(String.valueOf(values.get(0).getAsString()));
+                                                    MolangParser py = MolangParser.parser(String.valueOf(values.get(1).getAsString()));
+                                                    MolangParser pz = MolangParser.parser(String.valueOf(values.get(2).getAsString()))
+                                            ) {
+                                                x = px.parseAll();
+                                                y = py.parseAll();
+                                                z = pz.parseAll();
+                                            }
+                                            //? }
 
                                             List<List<Expression>> rotation = new ArrayList<>(List.of(x, y, z));
 
@@ -197,9 +316,23 @@ public class FirstPersonAnimationCollector implements FabricResourceReloader {
                                         }
                                         JsonArray values = rotationEntry.getValue().getAsJsonArray();
 
-                                        List<Expression> x = CircuitCoreClient.mocha.parse(String.valueOf(values.get(0).getAsString()));
+                                        //? <26.4 {
+                                        /*List<Expression> x = CircuitCoreClient.mocha.parse(String.valueOf(values.get(0).getAsString()));
                                         List<Expression> y = CircuitCoreClient.mocha.parse(String.valueOf(values.get(1).getAsString()));
                                         List<Expression> z = CircuitCoreClient.mocha.parse(String.valueOf(values.get(2).getAsString()));
+                                        *///? }
+                                        //? 26.4 {
+                                        List<Expression> x, y, z;
+                                        try (
+                                                MolangParser px = MolangParser.parser(String.valueOf(values.get(0).getAsString()));
+                                                MolangParser py = MolangParser.parser(String.valueOf(values.get(1).getAsString()));
+                                                MolangParser pz = MolangParser.parser(String.valueOf(values.get(2).getAsString()))
+                                        ) {
+                                            x = px.parseAll();
+                                            y = py.parseAll();
+                                            z = pz.parseAll();
+                                        }
+                                        //? }
 
                                         List<List<Expression>> rotation = new ArrayList<>(List.of(x, y, z));
 
@@ -221,9 +354,37 @@ public class FirstPersonAnimationCollector implements FabricResourceReloader {
                                 if (bone.get("scale").isJsonArray()) {
                                     JsonArray values = bone.get("scale").getAsJsonArray();
 
-                                    List<Expression> x = CircuitCoreClient.mocha.parse(String.valueOf(values.get(0).getAsString()));
-                                    List<Expression> y = CircuitCoreClient.mocha.parse(String.valueOf(values.get(1).getAsString()));
-                                    List<Expression> z = CircuitCoreClient.mocha.parse(String.valueOf(values.get(2).getAsString()));
+                                    //? <26.4 {
+                                            /*//? <26.4 {
+                                            /^List<Expression> x = CircuitCoreClient.mocha.parse(String.valueOf(values.get(0).getAsString()));
+                                            List<Expression> y = CircuitCoreClient.mocha.parse(String.valueOf(values.get(1).getAsString()));
+                                            List<Expression> z = CircuitCoreClient.mocha.parse(String.valueOf(values.get(2).getAsString()));
+                                            ^///? }
+                                            //? 26.4 {
+                                            List<Expression> x, y, z;
+                                            try (
+                                                    MolangParser px = MolangParser.parser(String.valueOf(values.get(0).getAsString()));
+                                                    MolangParser py = MolangParser.parser(String.valueOf(values.get(1).getAsString()));
+                                                    MolangParser pz = MolangParser.parser(String.valueOf(values.get(2).getAsString()))
+                                            ) {
+                                                x = px.parseAll();
+                                                y = py.parseAll();
+                                                z = pz.parseAll();
+                                            }
+                                            //? }
+                                            *///? }
+                                            //? 26.4 {
+                                            List<Expression> x, y, z;
+                                            try (
+                                                    MolangParser px = MolangParser.parser(String.valueOf(values.get(0).getAsString()));
+                                                    MolangParser py = MolangParser.parser(String.valueOf(values.get(1).getAsString()));
+                                                    MolangParser pz = MolangParser.parser(String.valueOf(values.get(2).getAsString()))
+                                            ) {
+                                                x = px.parseAll();
+                                                y = py.parseAll();
+                                                z = pz.parseAll();
+                                            }
+                                            //? }
 
                                     List<List<Expression>> scale = new ArrayList<>(List.of(x, y, z));
 
@@ -249,9 +410,23 @@ public class FirstPersonAnimationCollector implements FabricResourceReloader {
                                                     JsonUtil.jsonArrayToList(JsonUtil.getAsJsonArray(frameData, "easingArgs"), ele -> Collections.singletonList(FloatExpression.of(ele.getAsFloat()))) :
                                                     new ArrayList<>();
 
-                                            List<Expression> x = CircuitCoreClient.mocha.parse(String.valueOf(values.get(0).getAsString()));
+                                            //? <26.4 {
+                                            /*List<Expression> x = CircuitCoreClient.mocha.parse(String.valueOf(values.get(0).getAsString()));
                                             List<Expression> y = CircuitCoreClient.mocha.parse(String.valueOf(values.get(1).getAsString()));
                                             List<Expression> z = CircuitCoreClient.mocha.parse(String.valueOf(values.get(2).getAsString()));
+                                            *///? }
+                                            //? 26.4 {
+                                            List<Expression> x, y, z;
+                                            try (
+                                                    MolangParser px = MolangParser.parser(String.valueOf(values.get(0).getAsString()));
+                                                    MolangParser py = MolangParser.parser(String.valueOf(values.get(1).getAsString()));
+                                                    MolangParser pz = MolangParser.parser(String.valueOf(values.get(2).getAsString()))
+                                            ) {
+                                                x = px.parseAll();
+                                                y = py.parseAll();
+                                                z = pz.parseAll();
+                                            }
+                                            //? }
 
                                             List<List<Expression>> scale = new ArrayList<>(List.of(x, y, z));
 
@@ -267,9 +442,23 @@ public class FirstPersonAnimationCollector implements FabricResourceReloader {
                                         }
                                         JsonArray values = scaleEntry.getValue().getAsJsonArray();
 
-                                        List<Expression> x = CircuitCoreClient.mocha.parse(String.valueOf(values.get(0).getAsString()));
+                                        //? <26.4 {
+                                        /*List<Expression> x = CircuitCoreClient.mocha.parse(String.valueOf(values.get(0).getAsString()));
                                         List<Expression> y = CircuitCoreClient.mocha.parse(String.valueOf(values.get(1).getAsString()));
                                         List<Expression> z = CircuitCoreClient.mocha.parse(String.valueOf(values.get(2).getAsString()));
+                                        *///? }
+                                        //? 26.4 {
+                                        List<Expression> x, y, z;
+                                        try (
+                                                MolangParser px = MolangParser.parser(String.valueOf(values.get(0).getAsString()));
+                                                MolangParser py = MolangParser.parser(String.valueOf(values.get(1).getAsString()));
+                                                MolangParser pz = MolangParser.parser(String.valueOf(values.get(2).getAsString()))
+                                        ) {
+                                            x = px.parseAll();
+                                            y = py.parseAll();
+                                            z = pz.parseAll();
+                                        }
+                                        //? }
 
                                         List<List<Expression>> scale = new ArrayList<>(List.of(x, y, z));
 

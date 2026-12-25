@@ -88,12 +88,6 @@ public class PlayerEntityRendererMixin {
         matrices.translate(-px, -py, 0.0F);
     }
 
-    @Inject(method = "renderArm", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/command/OrderedRenderCommandQueue;submitModelPart(Lnet/minecraft/client/model/ModelPart;Lnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/RenderLayer;IILnet/minecraft/client/texture/Sprite;)V", shift = At.Shift.BEFORE))
-    private void circuitCore$realignArm(MatrixStack matrices, OrderedRenderCommandQueue queue, int light, Identifier skinTexture, ModelPart arm, boolean sleeveVisible, CallbackInfo ci, @Local(ordinal = 0) PlayerEntityModel model) {
-//        if (arm == model.leftArm) matrices.translate(-7.0F / 16F, -6.0F / 16F, 0.0F / 16F);
-//        else matrices.translate(7.0F / 16F, -6.0F / 16F, 0.0F / 16F);
-    }
-
     @ModifyReturnValue(method = "getArmPose(Lnet/minecraft/entity/PlayerLikeEntity;Lnet/minecraft/util/Arm;)Lnet/minecraft/client/render/entity/model/BipedEntityModel$ArmPose;", at = @At("RETURN"))
     private static BipedEntityModel.ArmPose circuitCore$forceArmsToRender(BipedEntityModel.ArmPose original) {
         if (!(MinecraftClient.getInstance().player instanceof AbstractClientPlayerEntity abstractPlayer)) return original;

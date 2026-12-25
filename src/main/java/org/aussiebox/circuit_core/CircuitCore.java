@@ -72,9 +72,17 @@ public class CircuitCore implements ModInitializer {
 
         if (FabricLoader.getInstance().isDevelopmentEnvironment()) PlayerExclusiveItemHelper.makeExclusive(Items.IRON_SWORD, UUID.fromString("fdf5edf6-f202-47fe-98f0-68a60d68b0d5"));
 
-        PayloadTypeRegistry.playS2C().register(SetAnimationS2CPayload.ID, SetAnimationS2CPayload.CODEC);
+        //? <26.4 {
+        /*PayloadTypeRegistry.playS2C().register(SetAnimationS2CPayload.ID, SetAnimationS2CPayload.CODEC);
         PayloadTypeRegistry.playS2C().register(SetStackAnimationS2CPayload.ID, SetStackAnimationS2CPayload.CODEC);
         PayloadTypeRegistry.playS2C().register(UpdateExclusiveItemsS2CPayload.ID, UpdateExclusiveItemsS2CPayload.CODEC);
+        *///?}
+
+        //? 26.4 {
+        PayloadTypeRegistry.clientboundPlay().register(SetAnimationS2CPayload.ID, SetAnimationS2CPayload.CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(SetStackAnimationS2CPayload.ID, SetStackAnimationS2CPayload.CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(UpdateExclusiveItemsS2CPayload.ID, UpdateExclusiveItemsS2CPayload.CODEC);
+        //?}
 
         CommandRegistrationCallback.EVENT.register(((dispatcher, registryAccess, environment) -> {
             if (FabricLoader.getInstance().isDevelopmentEnvironment()) MainCommand.register(dispatcher, registryAccess);

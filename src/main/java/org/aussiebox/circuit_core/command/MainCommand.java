@@ -6,7 +6,7 @@ import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 //? 1.21.11
-import net.minecraft.command.DefaultPermissions;
+//import net.minecraft.command.DefaultPermissions;
 import net.minecraft.command.CommandRegistryAccess;
 import net.minecraft.command.EntitySelector;
 import net.minecraft.command.argument.EntityArgumentType;
@@ -88,7 +88,10 @@ public class MainCommand {
                                 )
                         )
                         .then(CommandManager.literal("effect")
-                                .then(CommandManager.argument("effect", RegistryEntryReferenceArgumentType.registryEntry(registryAccess, RegistryKeys.STATUS_EFFECT))
+                                //? <26.4
+                                //.then(CommandManager.argument("effect", RegistryEntryReferenceArgumentType.registryEntry(registryAccess, RegistryKeys.STATUS_EFFECT))
+                                //? 26.4
+                                .then(CommandManager.argument("effect", RegistryEntryReferenceArgumentType.registryEntry(RegistryKeys.STATUS_EFFECT))
                                         .executes((context -> toggleEffect(context, false)))
                                         .then(CommandManager.argument("amplifier",  IntegerArgumentType.integer(0, 255))
                                                 .executes((context -> toggleEffect(context, true)))
@@ -134,8 +137,14 @@ public class MainCommand {
                     context.getSource().sendError(Text.translatable("command.circuit_core.main.stack_animation.incorrect_type"));
                     return 1;
                 } else {
-                    if (player.getMainHandStack().isOf(stackAnimation.data.expectedItem.get())) stack = Optional.of(player.getMainHandStack());
+                    //? <26.4 {
+                    /*if (player.getMainHandStack().isOf(stackAnimation.data.expectedItem.get())) stack = Optional.of(player.getMainHandStack());
                     else if (player.getOffHandStack().isOf(stackAnimation.data.expectedItem.get())) stack = Optional.of(player.getOffHandStack());
+                    *///?}
+                    //? 26.4 {
+                    if (player.getMainHandStack().is(stackAnimation.data.expectedItem.get())) stack = Optional.of(player.getMainHandStack());
+                    else if (player.getOffHandStack().is(stackAnimation.data.expectedItem.get())) stack = Optional.of(player.getOffHandStack());
+                    //?}
                 }
             }
 
@@ -151,7 +160,10 @@ public class MainCommand {
     public static int toggleEffect(CommandContext<ServerCommandSource> context, boolean hasAmplifier) throws CommandSyntaxException {
         PlayerEntity player = context.getSource().getPlayer();
         if (player == null) return 0;
-        RegistryEntry<StatusEffect> statusEffect = RegistryEntryReferenceArgumentType.getStatusEffect(context, "effect");
+        //? <26.4
+        //RegistryEntry<StatusEffect> statusEffect = RegistryEntryReferenceArgumentType.getStatusEffect(context, "effect");
+        //? 26.4
+        RegistryEntry<StatusEffect> statusEffect = RegistryEntryReferenceArgumentType.getRegistryEntry(context, "effect", RegistryKeys.STATUS_EFFECT);
 
         if (player.hasStatusEffect(statusEffect)) player.removeStatusEffect(statusEffect);
         else {

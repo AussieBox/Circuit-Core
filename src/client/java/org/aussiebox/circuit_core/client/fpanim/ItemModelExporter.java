@@ -3,7 +3,11 @@ package org.aussiebox.circuit_core.client.fpanim;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
-import net.fabricmc.fabric.api.client.command.v2.ClientCommandManager;
+//? <26.4
+//import net.fabricmc.fabric.api.client.command.v2.ClientCommandManager;
+//? 26.4
+import it.unimi.dsi.fastutil.ints.IntList;
+import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.render.item.ItemRenderState;
@@ -44,7 +48,7 @@ public final class ItemModelExporter {
 
     public static void register() {
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> dispatcher.register(
-                ClientCommandManager.literal("circuitcore").then(ClientCommandManager.literal("export_item").executes(context -> {
+                ClientCommands.literal("circuitcore").then(ClientCommands.literal("export_item").executes(context -> {
                     MinecraftClient client = context.getSource().getClient();
                     ItemStack stack = client.player == null ? ItemStack.EMPTY : client.player.getMainHandStack();
                     if (stack.isEmpty()) {
@@ -120,11 +124,23 @@ public final class ItemModelExporter {
         boolean special = false;
 
         for (ItemRenderState.LayerRenderState layer : getLayers(right)) {
-            List<BakedQuad> quads = layer.getQuads();
+            //? <26.4 {
+            /*List<BakedQuad> quads = layer.getQuads();
             if (quads.isEmpty()) special = true;
-            int[] tints = ((LayerRenderStateAccessor) layer).circuitCore$getTints();
+            *///? }
+            //? 26.4 {
+            List<BakedQuad> quads = ((LayerRenderStateAccessor) layer).circuitCore$getQuads().all();
+            if (quads.isEmpty()) special = true;
+            //? }
+            //? <26.4
+            //int[] tints = ((LayerRenderStateAccessor) layer).circuitCore$getTints();
+            //? 26.4
+            int[] tints = ((LayerRenderStateAccessor) layer).circuitCore$getTints().toIntArray();
             for (BakedQuad quad : new ArrayList<>(quads)) {
-                Sprite sprite = quad.sprite();
+                //? <26.4
+                //Sprite sprite = quad.sprite();
+                //? 26.4
+                Sprite sprite = quad.materialInfo().sprite();
                 Identifier spriteId = sprite.getContents().getId();
                 Integer textureIndex = textureIndices.get(spriteId);
                 if (textureIndex == null) {
@@ -186,8 +202,14 @@ public final class ItemModelExporter {
         JsonObject object = new JsonObject();
         object.addProperty("texture", textureIndex);
         object.addProperty("direction", quad.face() == null ? "none" : quad.face().asString());
-        object.addProperty("shade", quad.shade());
-        int tint = quad.tintIndex() >= 0 && quad.tintIndex() < tints.length ? tints[quad.tintIndex()] : -1;
+        //? <26.4
+        //object.addProperty("shade", quad.shade());
+        //? 26.4
+        object.addProperty("shade", true);
+        //? <26.4
+        //int tint = quad.tintIndex() >= 0 && quad.tintIndex() < tints.length ? tints[quad.tintIndex()] : -1;
+        //? 26.4
+        int tint = quad.materialInfo().tintIndex() >= 0 && quad.materialInfo().tintIndex() < tints.length ? tints[quad.materialInfo().tintIndex()] : -1;
         object.addProperty("tint", tint == -1 ? null : String.format("#%06x", tint & 0xFFFFFF));
 
         float width = sprite.getContents().getWidth();
