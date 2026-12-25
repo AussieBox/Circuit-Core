@@ -11,9 +11,9 @@ import net.minecraft.registry.Registries;
 import net.minecraft.registry.RegistryKey;
 import net.minecraft.registry.RegistryKeys;
 //? <26.4 {
-/*import net.minecraft.registry.RegistryWrapper;
+import net.minecraft.registry.RegistryWrapper;
 import net.minecraft.registry.entry.RegistryEntry;
-*///? }
+//? }
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.Uuids;
 import net.minecraft.world.PersistentState;
@@ -43,9 +43,9 @@ public class PlayerExclusiveItemsPersistentState extends PersistentState {
 
     public static final PersistentStateType<PlayerExclusiveItemsPersistentState> TYPE = new PersistentStateType<>(
             //? <26.4
-            //"exclusive_items",
+            "exclusive_items",
             //? 26.4
-            CircuitCore.id("exclusive_items"),
+            //CircuitCore.id("exclusive_items"),
             PlayerExclusiveItemsPersistentState::new,
             CODEC,
             null

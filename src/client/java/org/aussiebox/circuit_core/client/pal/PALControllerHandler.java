@@ -86,16 +86,16 @@ public class PALControllerHandler<D extends HandlerData> {
                 net.minecraft.util.Hand vanillaHand = handlerData.getVanillaHand();
                 if (handlerData.activeHand.get() == Hand.AUTO) {
                     //? <26.4
-                    //if (player.getStackInHand(net.minecraft.util.Hand.MAIN_HAND).isOf(animation.data.expectedItem.get())) {
+                    if (player.getStackInHand(net.minecraft.util.Hand.MAIN_HAND).isOf(animation.data.expectedItem.get())) {
                     //? 26.4
-                    if (player.getStackInHand(net.minecraft.util.Hand.MAIN_HAND).is(animation.data.expectedItem.get())) {
+                    //if (player.getStackInHand(net.minecraft.util.Hand.MAIN_HAND).is(animation.data.expectedItem.get())) {
                         handlerData.activeHand.set(Hand.MAIN_HAND);
                         vanillaHand = net.minecraft.util.Hand.MAIN_HAND;
                     }
                     //? <26.4
-                    //else if (player.getStackInHand(net.minecraft.util.Hand.OFF_HAND).isOf(animation.data.expectedItem.get())) {
+                    else if (player.getStackInHand(net.minecraft.util.Hand.OFF_HAND).isOf(animation.data.expectedItem.get())) {
                     //? 26.4
-                    else if (player.getStackInHand(net.minecraft.util.Hand.OFF_HAND).is(animation.data.expectedItem.get())) {
+                    //else if (player.getStackInHand(net.minecraft.util.Hand.OFF_HAND).is(animation.data.expectedItem.get())) {
                         handlerData.activeHand.set(Hand.OFF_HAND);
                         vanillaHand = net.minecraft.util.Hand.OFF_HAND;
                     }
@@ -110,9 +110,9 @@ public class PALControllerHandler<D extends HandlerData> {
                     }
                 }
                 //? <26.4
-                //if (handlerData.stack.get() == null || vanillaHand == null || !player.getStackInHand(vanillaHand).isOf(animation.data.expectedItem.get())) {
+                if (handlerData.stack.get() == null || vanillaHand == null || !player.getStackInHand(vanillaHand).isOf(animation.data.expectedItem.get())) {
                 //? 26.4
-                if (handlerData.stack.get() == null || vanillaHand == null || !player.getStackInHand(vanillaHand).is(animation.data.expectedItem.get())) {
+                //if (handlerData.stack.get() == null || vanillaHand == null || !player.getStackInHand(vanillaHand).is(animation.data.expectedItem.get())) {
                     palController.forceAnimationReset();
                     palController.stop();
 

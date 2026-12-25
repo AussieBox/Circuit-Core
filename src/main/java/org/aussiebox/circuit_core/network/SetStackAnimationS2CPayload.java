@@ -23,9 +23,9 @@ public record SetStackAnimationS2CPayload(UUID playerUUID, Identifier controller
             Identifier.PACKET_CODEC, SetStackAnimationS2CPayload::animation,
             PacketCodecs.optional(ItemStack.PACKET_CODEC), SetStackAnimationS2CPayload::stack,
             //? <26.4
-            //PacketCodecs.codec(Hand.CODEC), SetStackAnimationS2CPayload::hand,
+            PacketCodecs.codec(Hand.CODEC), SetStackAnimationS2CPayload::hand,
             //? 26.4
-            PacketCodecs.codec(Hand.CODEC, NbtSizeTracker::ofUnlimitedBytes), SetStackAnimationS2CPayload::hand,
+            //PacketCodecs.codec(Hand.CODEC, NbtSizeTracker::ofUnlimitedBytes), SetStackAnimationS2CPayload::hand,
             SetStackAnimationS2CPayload::new
     );
 

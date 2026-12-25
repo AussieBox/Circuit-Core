@@ -2,9 +2,9 @@ package org.aussiebox.circuit_core.helper.item;
 
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
 //? <26.4
-//import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
+import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 //? 26.4
-import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
+//import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.minecraft.item.BlockItem;
 import net.minecraft.item.Item;
 import net.minecraft.registry.Registries;

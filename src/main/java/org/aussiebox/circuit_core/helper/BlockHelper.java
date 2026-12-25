@@ -10,9 +10,9 @@ import net.minecraft.registry.RegistryKey;
 import net.minecraft.registry.RegistryKeys;
 import net.minecraft.util.Identifier;
 //? <26.4
-//import net.minecraft.util.Pair;
+import net.minecraft.util.Pair;
 //? 26.4
-import oshi.util.tuples.Pair;
+//import oshi.util.tuples.Pair;
 import org.aussiebox.circuit_core.helper.item.BlockItemBuilder;
 import org.aussiebox.circuit_core.helper.item.ItemRegistry;
 import org.jetbrains.annotations.Nullable;

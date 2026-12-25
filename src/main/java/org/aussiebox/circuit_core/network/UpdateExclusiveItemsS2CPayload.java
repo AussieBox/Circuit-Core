@@ -17,9 +17,9 @@ public record UpdateExclusiveItemsS2CPayload(List<RegistryKey<Item>> items) impl
     public static final Id<UpdateExclusiveItemsS2CPayload> ID = new Id<>(CircuitCore.id("update_exclusive_items"));
     public static final PacketCodec<RegistryByteBuf, UpdateExclusiveItemsS2CPayload> CODEC = PacketCodec.tuple(
             //? <26.4
-            //PacketCodecs.codec(Codec.list(RegistryKey.createCodec(RegistryKeys.ITEM))), UpdateExclusiveItemsS2CPayload::items,
+            PacketCodecs.codec(Codec.list(RegistryKey.createCodec(RegistryKeys.ITEM))), UpdateExclusiveItemsS2CPayload::items,
             //? 26.4
-            PacketCodecs.codec(Codec.list(RegistryKey.createCodec(RegistryKeys.ITEM)), NbtSizeTracker::ofUnlimitedBytes), UpdateExclusiveItemsS2CPayload::items,
+            //PacketCodecs.codec(Codec.list(RegistryKey.createCodec(RegistryKeys.ITEM)), NbtSizeTracker::ofUnlimitedBytes), UpdateExclusiveItemsS2CPayload::items,
             UpdateExclusiveItemsS2CPayload::new
     );
 

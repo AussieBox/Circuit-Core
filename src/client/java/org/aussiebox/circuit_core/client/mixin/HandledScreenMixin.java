@@ -28,10 +28,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(HandledScreen.class)
 public abstract class HandledScreenMixin {
     //? <26.4 {
-    /*@Shadow
+    @Shadow
     @Nullable
     protected Slot focusedSlot;
-    *///?}
+    //?}
 
     //? 1.21.1 {
     /*@ModifyExpressionValue(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/screen/slot/Slot;isEnabled()Z"))
@@ -49,7 +49,7 @@ public abstract class HandledScreenMixin {
     protected abstract SlotWidget getHoveredSlot();
 
     //? >=1.21.8 && <26.4 {
-    /*@ModifyExpressionValue(method = "drawSlots", at = @At(value = "INVOKE", target = "Lnet/minecraft/screen/slot/Slot;isEnabled()Z"))
+    @ModifyExpressionValue(method = "drawSlots", at = @At(value = "INVOKE", target = "Lnet/minecraft/screen/slot/Slot;isEnabled()Z"))
     private boolean circuitCore$renderSlotWhenDisabled(boolean original, @Local Slot slot) {
         HandledScreen<?> screen = (HandledScreen<?>)(Object) this;
         if (screen instanceof RecipeBookScreen<?>) return true;
@@ -58,10 +58,10 @@ public abstract class HandledScreenMixin {
         else if (PlayerExclusiveItemHelper.canBeExclusive(slot.getStack().getItem())) return true;
         return original;
     }
-    *///? }
+    //? }
 
     //? 26.4 {
-    @ModifyExpressionValue(method = "drawSlots", at = @At(value = "INVOKE", target = "Lnet/minecraft/screen/slot/Slot;isEnabled()Z"))
+    /*@ModifyExpressionValue(method = "drawSlots", at = @At(value = "INVOKE", target = "Lnet/minecraft/screen/slot/Slot;isEnabled()Z"))
     private boolean circuitCore$renderSlotWhenDisabled(boolean original, @Local SlotWidget slot) {
         HandledScreen<?> screen = (HandledScreen<?>)(Object) this;
         if (screen instanceof RecipeBookScreen<?>) return true;
@@ -70,10 +70,10 @@ public abstract class HandledScreenMixin {
         else if (PlayerExclusiveItemHelper.canBeExclusive(slot.getSlot().getStack().getItem())) return true;
         return original;
     }
-    //? }
+    *///? }
 
     //? <26.4 {
-    /*@ModifyExpressionValue(method = "getSlotAt", at = @At(value = "INVOKE", target = "Lnet/minecraft/screen/slot/Slot;isEnabled()Z"))
+    @ModifyExpressionValue(method = "getSlotAt", at = @At(value = "INVOKE", target = "Lnet/minecraft/screen/slot/Slot;isEnabled()Z"))
     private boolean circuitCore$allowGettingDisabledSlots(boolean original, @Local Slot slot) {
         HandledScreen<?> screen = (HandledScreen<?>)(Object) this;
         //? 1.21.1
@@ -85,10 +85,10 @@ public abstract class HandledScreenMixin {
         else if (PlayerExclusiveItemHelper.canBeExclusive(slot.getStack().getItem())) return true;
         return original;
     }
-    *///? }
+    //? }
 
     //? 26.4 {
-    @ModifyExpressionValue(method = "getHoveredSlot", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/widget/SlotWidget;isMouseOver(DD)Z"))
+    /*@ModifyExpressionValue(method = "getHoveredSlot", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/widget/SlotWidget;isMouseOver(DD)Z"))
     private boolean circuitCore$allowGettingDisabledSlots(boolean original, @Local SlotWidget slot) {
         HandledScreen<?> screen = (HandledScreen<?>)(Object) this;
         if (screen instanceof RecipeBookScreen<?>) return true;
@@ -97,25 +97,25 @@ public abstract class HandledScreenMixin {
         else if (PlayerExclusiveItemHelper.canBeExclusive(slot.getSlot().getStack().getItem())) return true;
         return original;
     }
-    //? }
+    *///? }
 
     //? <26.4 {
-    /*@Inject(method = "onMouseClick(Lnet/minecraft/screen/slot/Slot;IILnet/minecraft/screen/slot/SlotActionType;)V", at = @At("HEAD"), cancellable = true)
+    @Inject(method = "onMouseClick(Lnet/minecraft/screen/slot/Slot;IILnet/minecraft/screen/slot/SlotActionType;)V", at = @At("HEAD"), cancellable = true)
     private void circuitCore$cancelClickWhenSlotDisabled(Slot slot, int slotId, int button, SlotActionType actionType, CallbackInfo ci) {
         if (slot == null || actionType == SlotActionType.THROW) return;
         if (PALClientHelper.shouldBeLocked(slot.getStack(), slotId)) ci.cancel();
         else if (!PlayerExclusiveItemClientHelper.playerCanGet(slot.getStack().getItem())) ci.cancel();
     }
-    *///? }
+    //? }
 
     //? 26.4 {
-    @Inject(method = "onSlotClick", at = @At("HEAD"), cancellable = true)
+    /*@Inject(method = "onSlotClick", at = @At("HEAD"), cancellable = true)
     private void circuitCore$cancelClickWhenSlotDisabled(SlotWidget slot, int slotId, int button, SlotActionType slotActionType, CallbackInfo ci) {
         if (slot == null || slotActionType == SlotActionType.THROW) return;
         if (PALClientHelper.shouldBeLocked(slot.getSlot().getStack(), slotId)) ci.cancel();
         else if (!PlayerExclusiveItemClientHelper.playerCanGet(slot.getSlot().getStack().getItem())) ci.cancel();
     }
-    //? }
+    *///? }
 
     //? <=1.21.8 {
     /*@Inject(method = "handleHotbarKeyPressed", at = @At("HEAD"), cancellable = true)
@@ -147,13 +147,13 @@ public abstract class HandledScreenMixin {
         if (MinecraftClient.getInstance().player == null) return;
 
         //? <26.4
-        //if (MinecraftClient.getInstance().options.swapHandsKey.matchesKey(keyInput) && focusedSlot != null) {
+        if (MinecraftClient.getInstance().options.swapHandsKey.matchesKey(keyInput) && focusedSlot != null) {
         //? 26.4
-        if (MinecraftClient.getInstance().options.swapHandsKey.matchesKey(keyInput) && getHoveredSlot() != null) {
+        //if (MinecraftClient.getInstance().options.swapHandsKey.matchesKey(keyInput) && getHoveredSlot() != null) {
             //? <26.4
-            //if (PALClientHelper.shouldBeLocked(focusedSlot.getStack()) || PALClientHelper.shouldBeLocked(MinecraftClient.getInstance().player.getOffHandStack())) {
+            if (PALClientHelper.shouldBeLocked(focusedSlot.getStack()) || PALClientHelper.shouldBeLocked(MinecraftClient.getInstance().player.getOffHandStack())) {
             //? 26.4
-            if (PALClientHelper.shouldBeLocked(getHoveredSlot().getSlot().getStack()) || PALClientHelper.shouldBeLocked(MinecraftClient.getInstance().player.getOffHandStack())) {
+            //if (PALClientHelper.shouldBeLocked(getHoveredSlot().getSlot().getStack()) || PALClientHelper.shouldBeLocked(MinecraftClient.getInstance().player.getOffHandStack())) {
                 cir.setReturnValue(false);
                 cir.cancel();
                 return;

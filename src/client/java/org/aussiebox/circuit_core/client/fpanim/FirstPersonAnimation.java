@@ -9,9 +9,9 @@ import org.jspecify.annotations.Nullable;
 import org.redlance.mocha.parser.ast.Expression;
 import org.redlance.mocha.runtime.value.Value;
 //? <26.4 {
-/*import team.unnamed.mocha.parser.ast.Expression;
+import team.unnamed.mocha.parser.ast.Expression;
 import team.unnamed.mocha.runtime.value.Value;
-*///?}
+//?}
 //? <26.4 {
 
 //?}
@@ -108,29 +108,29 @@ public record FirstPersonAnimation(float length, List<PositionKeyframe> itemPosi
         else {
             for (List<Expression> expressions : prevKeyframe.position) {
                 //? <26.4
-                //startValues.add(CircuitCoreClient.mocha.eval(expressions));
+                startValues.add(CircuitCoreClient.mocha.eval(expressions));
                 //? 26.4
-                startValues.add(CircuitCoreClient.mocha.interpreter().eval(expressions));
+                //startValues.add(CircuitCoreClient.mocha.interpreter().eval(expressions));
             }
         }
 
         List<Float> endValues = new ArrayList<>();
         for (List<Expression> expressions : keyframe.position) {
             //? <26.4
-            ////? <26.4
+            //? <26.4
             //endValues.add(CircuitCoreClient.mocha.eval(expressions));
             //? 26.4
-            endValues.add(CircuitCoreClient.mocha.interpreter().eval(expressions));
+            //endValues.add(CircuitCoreClient.mocha.interpreter().eval(expressions));
             //? 26.4
-            endValues.add(CircuitCoreClient.mocha.interpreter().eval(expressions));
+            //endValues.add(CircuitCoreClient.mocha.interpreter().eval(expressions));
         }
 
         if (startValues.size() < 3 || endValues.size() < 3) return Vec3d.ZERO;
 
         //? <26.4
-        //float easingArg = keyframe.easingArgs != null && !keyframe.easingArgs.isEmpty() ? CircuitCoreClient.mocha.eval(keyframe.easingArgs.getFirst()) : 0;
+        float easingArg = keyframe.easingArgs != null && !keyframe.easingArgs.isEmpty() ? CircuitCoreClient.mocha.eval(keyframe.easingArgs.getFirst()) : 0;
         //? 26.4
-        float easingArg = keyframe.easingArgs != null && !keyframe.easingArgs.isEmpty() ? CircuitCoreClient.mocha.interpreter().eval(keyframe.easingArgs.getFirst()) : 0;
+        //float easingArg = keyframe.easingArgs != null && !keyframe.easingArgs.isEmpty() ? CircuitCoreClient.mocha.interpreter().eval(keyframe.easingArgs.getFirst()) : 0;
         double finalX = keyframe.easingType.apply(startValues.get(0), endValues.get(0), easingArg, progress);
         double finalY = keyframe.easingType.apply(startValues.get(1), endValues.get(1), easingArg, progress);
         double finalZ = keyframe.easingType.apply(startValues.get(2), endValues.get(2), easingArg, progress);
@@ -162,26 +162,26 @@ public record FirstPersonAnimation(float length, List<PositionKeyframe> itemPosi
         else {
             for (List<Expression> expressions : prevKeyframe.rotation) {
                 //? <26.4
-                //startValues.add(CircuitCoreClient.mocha.eval(expressions));
+                startValues.add(CircuitCoreClient.mocha.eval(expressions));
                 //? 26.4
-                startValues.add(CircuitCoreClient.mocha.interpreter().eval(expressions));
+                //startValues.add(CircuitCoreClient.mocha.interpreter().eval(expressions));
             }
         }
 
         List<Float> endValues = new ArrayList<>();
         for (List<Expression> expressions : keyframe.rotation) {
             //? <26.4
-            //endValues.add(CircuitCoreClient.mocha.eval(expressions));
+            endValues.add(CircuitCoreClient.mocha.eval(expressions));
             //? 26.4
-            endValues.add(CircuitCoreClient.mocha.interpreter().eval(expressions));
+            //endValues.add(CircuitCoreClient.mocha.interpreter().eval(expressions));
         }
 
         if (startValues.size() < 3 || endValues.size() < 3) return Vec3d.ZERO;
 
         //? <26.4
-        //float easingArg = keyframe.easingArgs != null && !keyframe.easingArgs.isEmpty() ? CircuitCoreClient.mocha.eval(keyframe.easingArgs.getFirst()) : 0;
+        float easingArg = keyframe.easingArgs != null && !keyframe.easingArgs.isEmpty() ? CircuitCoreClient.mocha.eval(keyframe.easingArgs.getFirst()) : 0;
         //? 26.4
-        float easingArg = keyframe.easingArgs != null && !keyframe.easingArgs.isEmpty() ? CircuitCoreClient.mocha.interpreter().eval(keyframe.easingArgs.getFirst()) : 0;
+        //float easingArg = keyframe.easingArgs != null && !keyframe.easingArgs.isEmpty() ? CircuitCoreClient.mocha.interpreter().eval(keyframe.easingArgs.getFirst()) : 0;
         double finalX = keyframe.easingType.apply(startValues.get(0), endValues.get(0), easingArg, progress);
         double finalY = keyframe.easingType.apply(startValues.get(1), endValues.get(1), easingArg, progress);
         double finalZ = keyframe.easingType.apply(startValues.get(2), endValues.get(2), easingArg, progress);
@@ -213,26 +213,26 @@ public record FirstPersonAnimation(float length, List<PositionKeyframe> itemPosi
         else {
             for (List<Expression> expressions : prevKeyframe.scale) {
                 //? <26.4
-                //startValues.add(CircuitCoreClient.mocha.eval(expressions));
+                startValues.add(CircuitCoreClient.mocha.eval(expressions));
                 //? 26.4
-                startValues.add(CircuitCoreClient.mocha.interpreter().eval(expressions));
+                //startValues.add(CircuitCoreClient.mocha.interpreter().eval(expressions));
             }
         }
 
         List<Float> endValues = new ArrayList<>();
         for (List<Expression> expressions : keyframe.scale) {
             //? <26.4
-            //endValues.add(CircuitCoreClient.mocha.eval(expressions));
+            endValues.add(CircuitCoreClient.mocha.eval(expressions));
             //? 26.4
-            endValues.add(CircuitCoreClient.mocha.interpreter().eval(expressions));
+            //endValues.add(CircuitCoreClient.mocha.interpreter().eval(expressions));
         }
 
         if (startValues.size() < 3 || endValues.size() < 3) return new Vec3d(1, 1, 1);
 
         //? <26.4
-        //float easingArg = keyframe.easingArgs != null && !keyframe.easingArgs.isEmpty() ? CircuitCoreClient.mocha.eval(keyframe.easingArgs.getFirst()) : 0;
+        float easingArg = keyframe.easingArgs != null && !keyframe.easingArgs.isEmpty() ? CircuitCoreClient.mocha.eval(keyframe.easingArgs.getFirst()) : 0;
         //? 26.4
-        float easingArg = keyframe.easingArgs != null && !keyframe.easingArgs.isEmpty() ? CircuitCoreClient.mocha.interpreter().eval(keyframe.easingArgs.getFirst()) : 0;
+        //float easingArg = keyframe.easingArgs != null && !keyframe.easingArgs.isEmpty() ? CircuitCoreClient.mocha.interpreter().eval(keyframe.easingArgs.getFirst()) : 0;
         double finalX = keyframe.easingType.apply(startValues.get(0), endValues.get(0), easingArg, progress);
         double finalY = keyframe.easingType.apply(startValues.get(1), endValues.get(1), easingArg, progress);
         double finalZ = keyframe.easingType.apply(startValues.get(2), endValues.get(2), easingArg, progress);
@@ -322,26 +322,26 @@ public record FirstPersonAnimation(float length, List<PositionKeyframe> itemPosi
         else {
             for (List<Expression> expressions : prevKeyframe.position) {
                 //? <26.4
-                //startValues.add(CircuitCoreClient.mocha.eval(expressions));
+                startValues.add(CircuitCoreClient.mocha.eval(expressions));
                 //? 26.4
-                startValues.add(CircuitCoreClient.mocha.interpreter().eval(expressions));
+                //startValues.add(CircuitCoreClient.mocha.interpreter().eval(expressions));
             }
         }
 
         List<Float> endValues = new ArrayList<>();
         for (List<Expression> expressions : keyframe.position) {
             //? <26.4
-            //endValues.add(CircuitCoreClient.mocha.eval(expressions));
+            endValues.add(CircuitCoreClient.mocha.eval(expressions));
             //? 26.4
-            endValues.add(CircuitCoreClient.mocha.interpreter().eval(expressions));
+            //endValues.add(CircuitCoreClient.mocha.interpreter().eval(expressions));
         }
 
         if (startValues.size() < 3 || endValues.size() < 3) return Vec3d.ZERO;
 
         //? <26.4
-        //float easingArg = keyframe.easingArgs != null && !keyframe.easingArgs.isEmpty() ? CircuitCoreClient.mocha.eval(keyframe.easingArgs.getFirst()) : 0;
+        float easingArg = keyframe.easingArgs != null && !keyframe.easingArgs.isEmpty() ? CircuitCoreClient.mocha.eval(keyframe.easingArgs.getFirst()) : 0;
         //? 26.4
-        float easingArg = keyframe.easingArgs != null && !keyframe.easingArgs.isEmpty() ? CircuitCoreClient.mocha.interpreter().eval(keyframe.easingArgs.getFirst()) : 0;
+        //float easingArg = keyframe.easingArgs != null && !keyframe.easingArgs.isEmpty() ? CircuitCoreClient.mocha.interpreter().eval(keyframe.easingArgs.getFirst()) : 0;
         double finalX = keyframe.easingType.apply(startValues.get(0), endValues.get(0), easingArg, progress);
         double finalY = keyframe.easingType.apply(startValues.get(1), endValues.get(1), easingArg, progress);
         double finalZ = keyframe.easingType.apply(startValues.get(2), endValues.get(2), easingArg, progress);
@@ -373,26 +373,26 @@ public record FirstPersonAnimation(float length, List<PositionKeyframe> itemPosi
         else {
             for (List<Expression> expressions : prevKeyframe.rotation) {
                 //? <26.4
-                //startValues.add(CircuitCoreClient.mocha.eval(expressions));
+                startValues.add(CircuitCoreClient.mocha.eval(expressions));
                 //? 26.4
-                startValues.add(CircuitCoreClient.mocha.interpreter().eval(expressions));
+                //startValues.add(CircuitCoreClient.mocha.interpreter().eval(expressions));
             }
         }
 
         List<Float> endValues = new ArrayList<>();
         for (List<Expression> expressions : keyframe.rotation) {
             //? <26.4
-            //endValues.add(CircuitCoreClient.mocha.eval(expressions));
+            endValues.add(CircuitCoreClient.mocha.eval(expressions));
             //? 26.4
-            endValues.add(CircuitCoreClient.mocha.interpreter().eval(expressions));
+            //endValues.add(CircuitCoreClient.mocha.interpreter().eval(expressions));
         }
 
         if (startValues.size() < 3 || endValues.size() < 3) return Vec3d.ZERO;
 
         //? <26.4
-        //float easingArg = keyframe.easingArgs != null && !keyframe.easingArgs.isEmpty() ? CircuitCoreClient.mocha.eval(keyframe.easingArgs.getFirst()) : 0;
+        float easingArg = keyframe.easingArgs != null && !keyframe.easingArgs.isEmpty() ? CircuitCoreClient.mocha.eval(keyframe.easingArgs.getFirst()) : 0;
         //? 26.4
-        float easingArg = keyframe.easingArgs != null && !keyframe.easingArgs.isEmpty() ? CircuitCoreClient.mocha.interpreter().eval(keyframe.easingArgs.getFirst()) : 0;
+        //float easingArg = keyframe.easingArgs != null && !keyframe.easingArgs.isEmpty() ? CircuitCoreClient.mocha.interpreter().eval(keyframe.easingArgs.getFirst()) : 0;
         double finalX = keyframe.easingType.apply(startValues.get(0), endValues.get(0), easingArg, progress);
         double finalY = keyframe.easingType.apply(startValues.get(1), endValues.get(1), easingArg, progress);
         double finalZ = keyframe.easingType.apply(startValues.get(2), endValues.get(2), easingArg, progress);
@@ -424,26 +424,26 @@ public record FirstPersonAnimation(float length, List<PositionKeyframe> itemPosi
         else {
             for (List<Expression> expressions : prevKeyframe.scale) {
                 //? <26.4
-                //startValues.add(CircuitCoreClient.mocha.eval(expressions));
+                startValues.add(CircuitCoreClient.mocha.eval(expressions));
                 //? 26.4
-                startValues.add(CircuitCoreClient.mocha.interpreter().eval(expressions));
+                //startValues.add(CircuitCoreClient.mocha.interpreter().eval(expressions));
             }
         }
 
         List<Float> endValues = new ArrayList<>();
         for (List<Expression> expressions : keyframe.scale) {
             //? <26.4
-            //endValues.add(CircuitCoreClient.mocha.eval(expressions));
+            endValues.add(CircuitCoreClient.mocha.eval(expressions));
             //? 26.4
-            endValues.add(CircuitCoreClient.mocha.interpreter().eval(expressions));
+            //endValues.add(CircuitCoreClient.mocha.interpreter().eval(expressions));
         }
 
         if (startValues.size() < 3 || endValues.size() < 3) return new Vec3d(1, 1, 1);
 
         //? <26.4
-        //float easingArg = keyframe.easingArgs != null && !keyframe.easingArgs.isEmpty() ? CircuitCoreClient.mocha.eval(keyframe.easingArgs.getFirst()) : 0;
+        float easingArg = keyframe.easingArgs != null && !keyframe.easingArgs.isEmpty() ? CircuitCoreClient.mocha.eval(keyframe.easingArgs.getFirst()) : 0;
         //? 26.4
-        float easingArg = keyframe.easingArgs != null && !keyframe.easingArgs.isEmpty() ? CircuitCoreClient.mocha.interpreter().eval(keyframe.easingArgs.getFirst()) : 0;
+        //float easingArg = keyframe.easingArgs != null && !keyframe.easingArgs.isEmpty() ? CircuitCoreClient.mocha.interpreter().eval(keyframe.easingArgs.getFirst()) : 0;
         double finalX = keyframe.easingType.apply(startValues.get(0), endValues.get(0), easingArg, progress);
         double finalY = keyframe.easingType.apply(startValues.get(1), endValues.get(1), easingArg, progress);
         double finalZ = keyframe.easingType.apply(startValues.get(2), endValues.get(2), easingArg, progress);
@@ -533,26 +533,26 @@ public record FirstPersonAnimation(float length, List<PositionKeyframe> itemPosi
         else {
             for (List<Expression> expressions : prevKeyframe.position) {
                 //? <26.4
-                //startValues.add(CircuitCoreClient.mocha.eval(expressions));
+                startValues.add(CircuitCoreClient.mocha.eval(expressions));
                 //? 26.4
-                startValues.add(CircuitCoreClient.mocha.interpreter().eval(expressions));
+                //startValues.add(CircuitCoreClient.mocha.interpreter().eval(expressions));
             }
         }
 
         List<Float> endValues = new ArrayList<>();
         for (List<Expression> expressions : keyframe.position) {
             //? <26.4
-            //endValues.add(CircuitCoreClient.mocha.eval(expressions));
+            endValues.add(CircuitCoreClient.mocha.eval(expressions));
             //? 26.4
-            endValues.add(CircuitCoreClient.mocha.interpreter().eval(expressions));
+            //endValues.add(CircuitCoreClient.mocha.interpreter().eval(expressions));
         }
 
         if (startValues.size() < 3 || endValues.size() < 3) return Vec3d.ZERO;
 
         //? <26.4
-        //float easingArg = keyframe.easingArgs != null && !keyframe.easingArgs.isEmpty() ? CircuitCoreClient.mocha.eval(keyframe.easingArgs.getFirst()) : 0;
+        float easingArg = keyframe.easingArgs != null && !keyframe.easingArgs.isEmpty() ? CircuitCoreClient.mocha.eval(keyframe.easingArgs.getFirst()) : 0;
         //? 26.4
-        float easingArg = keyframe.easingArgs != null && !keyframe.easingArgs.isEmpty() ? CircuitCoreClient.mocha.interpreter().eval(keyframe.easingArgs.getFirst()) : 0;
+        //float easingArg = keyframe.easingArgs != null && !keyframe.easingArgs.isEmpty() ? CircuitCoreClient.mocha.interpreter().eval(keyframe.easingArgs.getFirst()) : 0;
         double finalX = keyframe.easingType.apply(startValues.get(0), endValues.get(0), easingArg, progress);
         double finalY = keyframe.easingType.apply(startValues.get(1), endValues.get(1), easingArg, progress);
         double finalZ = keyframe.easingType.apply(startValues.get(2), endValues.get(2), easingArg, progress);
@@ -584,26 +584,26 @@ public record FirstPersonAnimation(float length, List<PositionKeyframe> itemPosi
         else {
             for (List<Expression> expressions : prevKeyframe.rotation) {
                 //? <26.4
-                //startValues.add(CircuitCoreClient.mocha.eval(expressions));
+                startValues.add(CircuitCoreClient.mocha.eval(expressions));
                 //? 26.4
-                startValues.add(CircuitCoreClient.mocha.interpreter().eval(expressions));
+                //startValues.add(CircuitCoreClient.mocha.interpreter().eval(expressions));
             }
         }
 
         List<Float> endValues = new ArrayList<>();
         for (List<Expression> expressions : keyframe.rotation) {
             //? <26.4
-            //endValues.add(CircuitCoreClient.mocha.eval(expressions));
+            endValues.add(CircuitCoreClient.mocha.eval(expressions));
             //? 26.4
-            endValues.add(CircuitCoreClient.mocha.interpreter().eval(expressions));
+            //endValues.add(CircuitCoreClient.mocha.interpreter().eval(expressions));
         }
 
         if (startValues.size() < 3 || endValues.size() < 3) return Vec3d.ZERO;
 
         //? <26.4
-        //float easingArg = keyframe.easingArgs != null && !keyframe.easingArgs.isEmpty() ? CircuitCoreClient.mocha.eval(keyframe.easingArgs.getFirst()) : 0;
+        float easingArg = keyframe.easingArgs != null && !keyframe.easingArgs.isEmpty() ? CircuitCoreClient.mocha.eval(keyframe.easingArgs.getFirst()) : 0;
         //? 26.4
-        float easingArg = keyframe.easingArgs != null && !keyframe.easingArgs.isEmpty() ? CircuitCoreClient.mocha.interpreter().eval(keyframe.easingArgs.getFirst()) : 0;
+        //float easingArg = keyframe.easingArgs != null && !keyframe.easingArgs.isEmpty() ? CircuitCoreClient.mocha.interpreter().eval(keyframe.easingArgs.getFirst()) : 0;
         double finalX = keyframe.easingType.apply(startValues.get(0), endValues.get(0), easingArg, progress);
         double finalY = keyframe.easingType.apply(startValues.get(1), endValues.get(1), easingArg, progress);
         double finalZ = keyframe.easingType.apply(startValues.get(2), endValues.get(2), easingArg, progress);
@@ -635,26 +635,26 @@ public record FirstPersonAnimation(float length, List<PositionKeyframe> itemPosi
         else {
             for (List<Expression> expressions : prevKeyframe.scale) {
                 //? <26.4
-                //startValues.add(CircuitCoreClient.mocha.eval(expressions));
+                startValues.add(CircuitCoreClient.mocha.eval(expressions));
                 //? 26.4
-                startValues.add(CircuitCoreClient.mocha.interpreter().eval(expressions));
+                //startValues.add(CircuitCoreClient.mocha.interpreter().eval(expressions));
             }
         }
 
         List<Float> endValues = new ArrayList<>();
         for (List<Expression> expressions : keyframe.scale) {
             //? <26.4
-            //endValues.add(CircuitCoreClient.mocha.eval(expressions));
+            endValues.add(CircuitCoreClient.mocha.eval(expressions));
             //? 26.4
-            endValues.add(CircuitCoreClient.mocha.interpreter().eval(expressions));
+            //endValues.add(CircuitCoreClient.mocha.interpreter().eval(expressions));
         }
 
         if (startValues.size() < 3 || endValues.size() < 3) return new Vec3d(1, 1, 1);
         
         //? <26.4
-        //float easingArg = keyframe.easingArgs != null && !keyframe.easingArgs.isEmpty() ? CircuitCoreClient.mocha.eval(keyframe.easingArgs.getFirst()) : 0;
+        float easingArg = keyframe.easingArgs != null && !keyframe.easingArgs.isEmpty() ? CircuitCoreClient.mocha.eval(keyframe.easingArgs.getFirst()) : 0;
         //? 26.4
-        float easingArg = keyframe.easingArgs != null && !keyframe.easingArgs.isEmpty() ? CircuitCoreClient.mocha.interpreter().eval(keyframe.easingArgs.getFirst()) : 0;
+        //float easingArg = keyframe.easingArgs != null && !keyframe.easingArgs.isEmpty() ? CircuitCoreClient.mocha.interpreter().eval(keyframe.easingArgs.getFirst()) : 0;
         double finalX = keyframe.easingType.apply(startValues.get(0), endValues.get(0), easingArg, progress);
         double finalY = keyframe.easingType.apply(startValues.get(1), endValues.get(1), easingArg, progress);
         double finalZ = keyframe.easingType.apply(startValues.get(2), endValues.get(2), easingArg, progress);

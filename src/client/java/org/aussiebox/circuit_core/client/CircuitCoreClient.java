@@ -47,9 +47,9 @@ import java.util.UUID;
 //? >=1.21.10
 import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
 //? <26.4
-//import team.unnamed.mocha.MochaEngine;
+import team.unnamed.mocha.MochaEngine;
 //? 26.4
-import org.redlance.mocha.runtime.MochaEngine;
+//import org.redlance.mocha.runtime.MochaEngine;
 
 public class CircuitCoreClient implements ClientModInitializer {
     /// Registry containing the {@link Identifier Identifier} of every registered {@link PALController PALController}.<br>
@@ -68,13 +68,13 @@ public class CircuitCoreClient implements ClientModInitializer {
         //? <=1.21.8
         //ResourceManagerHelper.get(ResourceType.CLIENT_RESOURCES).registerReloadListener(SecretSillyDetector.INSTANCE);
         //? 1.21.10 || 1.21.11 {
-        /*ResourceLoader.get(ResourceType.CLIENT_RESOURCES).registerReloader(SecretSillyDetector.INSTANCE.fabric$getId(), SecretSillyDetector.INSTANCE);
+        ResourceLoader.get(ResourceType.CLIENT_RESOURCES).registerReloader(SecretSillyDetector.INSTANCE.fabric$getId(), SecretSillyDetector.INSTANCE);
         ResourceLoader.get(ResourceType.CLIENT_RESOURCES).registerReloader(FirstPersonAnimationCollector.INSTANCE.fabric$getId(), FirstPersonAnimationCollector.INSTANCE);
-        *///? }
-        //? 26.4 {
-        ResourceLoader.get(ResourceType.CLIENT_RESOURCES).registerReloadListener(SecretSillyDetector.INSTANCE.fabric$getId(), SecretSillyDetector.INSTANCE);
-        ResourceLoader.get(ResourceType.CLIENT_RESOURCES).registerReloadListener(FirstPersonAnimationCollector.INSTANCE.fabric$getId(), FirstPersonAnimationCollector.INSTANCE);
         //? }
+        //? 26.4 {
+        /*ResourceLoader.get(ResourceType.CLIENT_RESOURCES).registerReloadListener(SecretSillyDetector.INSTANCE.fabric$getId(), SecretSillyDetector.INSTANCE);
+        ResourceLoader.get(ResourceType.CLIENT_RESOURCES).registerReloadListener(FirstPersonAnimationCollector.INSTANCE.fabric$getId(), FirstPersonAnimationCollector.INSTANCE);
+        *///? }
 
         ItemModelExporter.register();
 
